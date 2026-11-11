@@ -8,7 +8,7 @@ export const site = {
   phone: "+91 93612 64570",
   phoneHref: "+919361264570",
   linkedin: "https://linkedin.com/in/siran-jeevi-4b972218a/",
-  resume: "/Seranjivi_K_Resume.pdf",
+  resume: `${import.meta.env.BASE_URL}Seranjivi_K_Resume.pdf`,
 };
 
 export const heroFacts = [

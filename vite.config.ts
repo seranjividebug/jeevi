@@ -18,6 +18,8 @@ function siteUrl(): Plugin {
 }
 
 export default defineConfig({
+  // BASE_PATH is set only for sub-path hosts such as GitHub Pages project sites (for example /seranjivi/).
+  base: process.env.BASE_PATH || "/",
   plugins: [react(), siteUrl()],
   build: { target: "es2020", cssCodeSplit: true, sourcemap: false },
 });
