@@ -27,7 +27,7 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /seranjivi/
-          SITE_URL: https://seranjividebug.github.io/seranjivi
+          SITE_URL: https://seranjivi.github.io/seranjivi
           VITE_WEB3FORMS_KEY: ${{ secrets.VITE_WEB3FORMS_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
