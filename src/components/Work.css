@@ -1,0 +1,81 @@
+.eyebrow { margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* Two-column intro: the heading no longer sits alone on a wide empty row */
+.work-intro { display: grid; gap: 1.4rem 3rem; align-items: end; }
+.work-intro .section-title { margin-bottom: 0; }
+.work-side { display: grid; gap: 1.2rem; }
+.work-side .lede { font-size: var(--step-0); }
+.work-facts { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; }
+.work-facts li { display: flex; align-items: center; gap: 0.5rem; font-size: var(--step--1); color: var(--ink-2); }
+.work-facts strong { font: 800 1.5rem/1 var(--font-display); color: var(--ink); }
+.work-facts .gl { color: var(--signal); }
+@media (min-width: 64rem) { .work-intro { grid-template-columns: 1.15fr 1fr; } }
+
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.8rem 0 1.4rem; }
+.filters button { display: inline-flex; align-items: center; gap: 0.45rem; border: 1px solid var(--rule-strong); border-radius: 99px; padding: 0.4rem 1rem; min-height: 2.75rem; font-weight: 600; transition: background 0.2s, color 0.2s; }
+.filters button .mono { opacity: 0.6; }
+.filters button .gl { color: inherit; }
+.filters button:hover { background: var(--paper-2); }
+.filters button.on { background: var(--ink); color: var(--paper); }
+
+/* Cards: one proportion, preview on top, details below */
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+@media (min-width: 40rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 72rem) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cards > li { display: flex; }
+.card { display: flex; flex-direction: column; width: 100%; text-decoration: none; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--paper); overflow: hidden; transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.2s; }
+.card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 28px -18px rgb(16 19 17 / 0.5); border-color: var(--ink); }
+.card-art { position: relative; display: block; background: var(--paper-2); border-bottom: 1px solid var(--rule-strong); padding: 0.9rem 1rem; aspect-ratio: 16 / 9; }
+.card-num { position: absolute; left: 0.8rem; top: 0.6rem; color: var(--signal); font-weight: 600; }
+.poc { position: absolute; right: 0.7rem; top: 0.6rem; font: 500 0.66rem var(--font-mono); font-style: normal; letter-spacing: 0.05em; border: 1px solid var(--signal); color: var(--signal); padding: 0.05rem 0.5rem; border-radius: 99px; text-transform: uppercase; background: var(--paper); }
+.thumb { width: 100%; height: 100%; }
+.thumb .bx { fill: var(--paper); stroke: var(--ink); stroke-opacity: 0.55; stroke-width: 1; }
+.thumb .bx.on { fill: var(--ink); stroke: var(--ink); stroke-opacity: 1; }
+.thumb .ln { fill: none; stroke: var(--ink); stroke-opacity: 0.55; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.thumb .ln.dash { stroke-dasharray: 3 3; }
+.thumb .ln.sg-s { stroke: var(--signal); stroke-opacity: 1; stroke-width: 1.8; }
+.thumb .ln.thick { stroke-width: 6; stroke-linecap: butt; }
+.thumb .ln.inv-s { stroke: var(--signal-ink); stroke-opacity: 1; stroke-width: 1.8; }
+.thumb .mt { fill: var(--ink); fill-opacity: 0.22; }
+.thumb .mt.inv { fill: var(--paper); fill-opacity: 0.6; }
+.thumb .sg { fill: var(--signal); }
+.thumb .ink { fill: var(--ink); fill-opacity: 0.75; }
+.thumb .tx { font: 600 8px var(--font-body); fill: var(--ink); }
+.thumb .tx.on { fill: var(--paper); }
+.card-art .thumb * { transition: transform 0.5s var(--ease); }
+.card:hover .thumb .sg { animation: nudge 1.4s var(--ease) infinite alternate; }
+@keyframes nudge { to { opacity: 0.55; } }
+
+.card-body { display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem 1.1rem 1.1rem; flex: 1; }
+.card-cats { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; color: var(--ink-3); font-size: 0.7rem; }
+.card-cats span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.card-cats .gl { color: var(--signal); }
+.name { font-size: var(--step-2); line-height: 0.95; }
+.short { color: var(--ink-2); font-size: 0.92rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card-foot { margin-top: auto; padding-top: 0.8rem; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; border-top: 1px solid var(--rule); }
+.logos { display: flex; align-items: center; }
+.logo { display: grid; place-items: center; width: 2rem; height: 2rem; margin-left: -0.35rem; border: 1px solid var(--rule-strong); border-radius: 50%; background: var(--paper); }
+.logo:first-child { margin-left: 0; }
+.logo-more { margin-left: 0.5rem; color: var(--ink-3); }
+.open { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 600; font-size: 0.85rem; transition: color 0.2s, gap 0.3s var(--ease); }
+.card:hover .open { color: var(--signal); gap: 0.55rem; }
+
+/* Avoid an orphan card on the last row: it widens to fill the grid and lays out horizontally */
+@media (min-width: 72rem) {
+  .cards > li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+  .cards > li:last-child:nth-child(3n + 2) { grid-column: span 2; }
+  .cards > li:last-child:nth-child(3n + 1) .card,
+  .cards > li:last-child:nth-child(3n + 2) .card { flex-direction: row; }
+  .cards > li:last-child:nth-child(3n + 1) .card-art,
+  .cards > li:last-child:nth-child(3n + 2) .card-art { flex: 0 0 38%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--rule-strong); }
+  .cards > li:last-child:nth-child(3n + 1) .card-body,
+  .cards > li:last-child:nth-child(3n + 2) .card-body { justify-content: center; }
+  .cards > li:last-child:nth-child(3n + 1) .card-foot,
+  .cards > li:last-child:nth-child(3n + 2) .card-foot { margin-top: 0.6rem; }
+}
+@media (min-width: 40rem) and (max-width: 71.99rem) {
+  .cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .cards > li:last-child:nth-child(odd) .card { flex-direction: row; }
+  .cards > li:last-child:nth-child(odd) .card-art { flex: 0 0 42%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--rule-strong); }
+  .cards > li:last-child:nth-child(odd) .card-body { justify-content: center; }
+}

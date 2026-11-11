@@ -1,0 +1,48 @@
+.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; pointer-events: none; }
+.progress span { display: block; height: 100%; background: var(--signal); transform-origin: left; transform: scaleX(0); }
+
+.rail { display: none; }
+.topbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: 3.5rem; padding-inline: var(--gutter);
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--paper); border-bottom: 1px solid var(--rule);
+}
+.topbar-name { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 1.4rem; text-decoration: none; letter-spacing: 0.01em; }
+.topbar-actions { display: flex; align-items: center; gap: 0.4rem; }
+.menu-btn { min-height: 2.75rem; padding: 0 0.9rem; font-weight: 600; border: 1px solid var(--rule-strong); border-radius: var(--radius); }
+.theme-btn { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%; transition: color 0.2s, transform 0.3s var(--ease); }
+.theme-btn:hover { color: var(--signal); transform: rotate(180deg); }
+
+.menu { position: fixed; inset: 3.5rem 0 0 0; z-index: 49; background: var(--paper); padding: 1.5rem var(--gutter); overflow-y: auto; }
+.menu ul { display: grid; }
+.menu a { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 0; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 2.6rem; line-height: 1; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.menu a:hover { color: var(--signal); }
+.menu-ic { color: var(--signal); }
+.rail-ic { display: none; }
+
+@media (min-width: 64rem) {
+  .topbar, .menu { display: none; }
+  .rail {
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    position: fixed; inset: 0 auto 0 0; width: var(--rail); z-index: 50; padding: 1.4rem 0 1.2rem;
+    border-right: 1px solid var(--rule); background: var(--paper);
+  }
+  .rail-mark { font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; text-decoration: none; line-height: 1; padding: 0.4rem; transition: color 0.2s; }
+  .rail-mark:hover { color: var(--signal); }
+  .rail-list { display: flex; flex-direction: column; gap: 0.2rem; align-items: center; }
+  .rail-list a {
+    position: relative; display: block; padding: 0.55rem 0.7rem; text-decoration: none;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3);
+    writing-mode: vertical-rl; transform: rotate(180deg); transition: color 0.2s;
+  }
+  .rail-list a:hover, .rail-list a.on { color: var(--ink); }
+  .rail-list a:hover .rail-ic, .rail-list a.on .rail-ic { color: var(--signal); }
+  .rail-list a::after { content: ""; position: absolute; right: 0; top: 0.4rem; bottom: 0.4rem; width: 2px; background: var(--signal); transform: scaleY(0); transition: transform 0.35s var(--ease); }
+  .rail-list a.on::after { transform: scaleY(1); }
+}
+
+/* Rail icons only where the rail has room for them */
+@media (min-width: 64rem) and (min-height: 58rem) {
+  .rail-ic { display: block; transform: rotate(180deg); margin-bottom: 0.35rem; color: var(--ink-3); }
+  .rail-list a { padding-block: 0.4rem; }
+}

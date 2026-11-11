@@ -1,0 +1,5 @@
+/* Route transitions (View Transitions API). Short crossfade; skipped for reduced motion in JS. */
+::view-transition-old(root) { animation: 0.18s ease-out both vt-out; }
+::view-transition-new(root) { animation: 0.32s var(--ease) both vt-in; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }

@@ -1,0 +1,48 @@
+/* Design tokens. Direction: "Ledger" — an engineering drawing sheet: bone paper, ink,
+   one signal colour (vermilion), hairline rules, condensed display type. No violet, no gradients. */
+:root {
+  --paper: #eae6dc;
+  --paper-2: #e0dbcf;
+  --ink: #101311;
+  --ink-2: #3b413d;
+  --ink-3: #5f655f;
+  --rule: rgb(16 19 17 / 0.22);
+  --rule-strong: rgb(16 19 17 / 0.85);
+  --signal: #d93a16;
+  --signal-ink: #ffffff;
+  --pine: #1c4b3c;
+  --sel: #f3b9a8;
+
+  --font-display: "Big Shoulders Display Variable", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  --step-2: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
+  --step-3: clamp(2.4rem, 1.6rem + 3.6vw, 4.4rem);
+  --step-4: clamp(3.2rem, 1.2rem + 8.4vw, 7rem);
+
+  --gutter: clamp(1.1rem, 4vw, 3rem);
+  --rail: 0px;
+  --maxw: 84rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 3px;
+}
+[data-theme="dark"] {
+  --paper: #0e100f;
+  --paper-2: #161917;
+  --ink: #eae6dc;
+  --ink-2: #c4c0b5;
+  --ink-3: #9a9a91;
+  --rule: rgb(234 230 220 / 0.2);
+  --rule-strong: rgb(234 230 220 / 0.85);
+  --signal: #ff5a33;
+  --signal-ink: #0e100f;
+  --pine: #5fb08d;
+  --sel: #5a2a1e;
+}
+@media (min-width: 64rem) {
+  :root { --rail: 5.5rem; }
+}
