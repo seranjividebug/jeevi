@@ -1,55 +1,35 @@
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; pointer-events: none; }
-.progress span { display: block; height: 100%; background: var(--signal); transform-origin: left; transform: scaleX(0); }
+.progress span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
 
-.rail { display: none; }
-.topbar {
-  position: fixed; inset: 0 0 auto 0; z-index: 50; height: 3.5rem; padding-inline: var(--gutter);
-  display: flex; align-items: center; justify-content: space-between;
-  background: var(--paper); border-bottom: 1px solid var(--rule);
-}
-.topbar-name { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 1.4rem; text-decoration: none; letter-spacing: 0.01em; }
-.topbar-actions { display: flex; align-items: center; gap: 0.4rem; }
-.menu-btn { min-height: 2.75rem; padding: 0 0.9rem; font-weight: 600; border: 1px solid var(--rule-strong); border-radius: var(--radius); }
+.hdr { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--line); }
+.hdr-in { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; min-height: 4rem; }
+.hdr-name { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; letter-spacing: -0.025em; text-decoration: none; white-space: nowrap; }
+.hdr-name::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.55rem; border-radius: 50%; background: var(--accent); vertical-align: 0.05em; }
+
+.hdr-nav { display: none; margin-left: auto; }
+.hdr-nav ul { display: flex; gap: 0.2rem; }
+.hdr-nav a { position: relative; display: block; padding: 0.7rem 0.7rem; text-decoration: none; font-size: 0.88rem; font-weight: 600; color: var(--text-muted); transition: color 0.2s; }
+.hdr-nav a::after { content: ""; position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.35rem; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
+.hdr-nav a:hover, .hdr-nav a.on { color: var(--text); }
+.hdr-nav a:hover::after, .hdr-nav a.on::after { transform: scaleX(1); }
+
+.hdr-actions { display: flex; align-items: center; gap: 0.5rem; }
+.hdr-count { display: none; color: var(--text-muted); font-weight: 600; }
+.hdr-count i { font-style: normal; color: var(--ink-3); }
 .theme-btn { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%; transition: color 0.2s, transform 0.3s var(--ease); }
-.theme-btn:hover { color: var(--signal); transform: rotate(180deg); }
+.theme-btn:hover { color: var(--accent-text); transform: rotate(180deg); }
+.hdr-talk { display: none; }
+.menu-btn { min-height: 2.75rem; padding: 0 1.1rem; font-weight: 600; border: 1px solid var(--rule-strong); border-radius: 999px; }
 
-.menu { position: fixed; inset: 3.5rem 0 0 0; z-index: 49; background: var(--paper); padding: 1.5rem var(--gutter); overflow-y: auto; }
+.menu { position: fixed; inset: 4rem 0 0 0; z-index: 49; background: var(--bg); padding: 1.2rem var(--gutter); overflow-y: auto; }
 .menu ul { display: grid; }
-.menu a { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 0; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 2.6rem; line-height: 1; text-decoration: none; border-bottom: 1px solid var(--rule); }
-.menu a:hover { color: var(--signal); }
-.menu-ic { color: var(--signal); }
-.rail-ic { display: none; }
+.menu a { display: flex; align-items: center; gap: 1rem; padding: 0.95rem 0; font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; letter-spacing: -0.03em; line-height: 1.1; text-decoration: none; border-bottom: 1px solid var(--line); }
+.menu a:hover { color: var(--accent-text); }
+.menu-ic { color: var(--accent); }
 
+@media (min-width: 30rem) { .hdr-talk { display: inline-flex; } }
 @media (min-width: 64rem) {
-  .topbar, .menu { display: none; }
-  .rail {
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    position: fixed; inset: 0 auto 0 0; width: var(--rail); z-index: 50; padding: 1.4rem 0 1.2rem;
-    border-right: 1px solid var(--rule); background: var(--paper);
-  }
-  .rail-mark { font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; text-decoration: none; line-height: 1; padding: 0.4rem; transition: color 0.2s; }
-  .rail-mark:hover { color: var(--signal); }
-  .rail-list { display: flex; flex-direction: column; gap: 0.2rem; align-items: center; }
-  .rail-list a {
-    position: relative; display: block; padding: 0.55rem 0.7rem; text-decoration: none;
-    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3);
-    writing-mode: vertical-rl; transform: rotate(180deg); transition: color 0.2s;
-  }
-  .rail-list a:hover, .rail-list a.on { color: var(--ink); }
-  .rail-list a:hover .rail-ic, .rail-list a.on .rail-ic { color: var(--signal); }
-  .rail-list a::after { content: ""; position: absolute; right: 0; top: 0.4rem; bottom: 0.4rem; width: 2px; background: var(--signal); transform: scaleY(0); transition: transform 0.35s var(--ease); }
-  .rail-list a.on::after { transform: scaleY(1); }
+  .hdr-nav { display: block; }
+  .menu-btn, .menu { display: none; }
 }
-
-/* Rail icons only where the rail has room for them */
-@media (min-width: 64rem) and (min-height: 58rem) {
-  .rail-ic { display: block; transform: rotate(180deg); margin-bottom: 0.35rem; color: var(--ink-3); }
-  .rail-list a { padding-block: 0.4rem; }
-}
-
-.topbar-chapter { display: none; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.7rem; }
-@media (min-width: 30rem) and (max-width: 63.99rem) { .topbar-chapter { display: block; } }
-.rail-n { font: 500 0.7rem var(--font-mono); color: var(--accent-text); }
-.rail-foot { display: grid; justify-items: center; gap: 0.4rem; }
-.rail-count { color: var(--ink); font-weight: 600; text-align: center; line-height: 1.1; }
-.rail-count i { display: block; font-style: normal; color: var(--ink-3); font-size: 0.68rem; }
+@media (min-width: 90rem) { .hdr-count { display: block; padding-right: 0.4rem; } }

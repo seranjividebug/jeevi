@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { Blocks, Briefcase, Cpu, FolderKanban, Mail, Network, TerminalSquare, Workflow } from "lucide-react";
 import { sections, site } from "../data/site";
 import { useActiveSection, useScrollProgress, useTheme } from "../hooks/hooks";
-import { Blocks, Briefcase, Cpu, FolderKanban, Mail, Network, TerminalSquare, Workflow } from "lucide-react";
 import { Glyph, type LucideIcon } from "./icons";
 import "./Nav.css";
 
@@ -12,11 +12,11 @@ const navIcon: Record<string, LucideIcon> = {
   work: FolderKanban, engine: Cpu, systems: Network, skills: Blocks, journey: Briefcase, process: Workflow, command: TerminalSquare, contact: Mail,
 };
 
-function ThemeButton({ className = "" }: { className?: string }) {
+function ThemeButton() {
   const [theme, toggle] = useTheme();
   const next = theme === "dark" ? "light" : "dark";
   return (
-    <button type="button" className={`theme-btn ${className}`} onClick={toggle} aria-label={`Switch to ${next} theme`} title={`Switch to ${next} theme`}>
+    <button type="button" className="theme-btn" onClick={toggle} aria-label={`Switch to ${next} theme`} title={`Switch to ${next} theme`}>
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
         <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.6" />
         <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
@@ -25,6 +25,7 @@ function ThemeButton({ className = "" }: { className?: string }) {
   );
 }
 
+/** Sticky header: name left, section links right, a "Let's Talk" pill. The active link carries an accent underline. */
 export default function Nav() {
   const { pathname } = useLocation();
   const home = pathname === "/";
@@ -45,41 +46,37 @@ export default function Nav() {
     <>
       <div className="progress" aria-hidden="true"><span style={{ transform: `scaleX(${progress})` }} /></div>
 
-      <nav className="rail" aria-label="Sections">
-        <Link to="/" className="rail-mark" aria-label="Seranjivi K, home">SK</Link>
-        <ul className="rail-list">
-          {sections.map((s, i) => (
-            <li key={s.id}>
-              <Link to={`/#${s.id}`} className={active === s.id && home ? "on" : ""} aria-current={active === s.id && home ? "true" : undefined}>
-                <Glyph icon={navIcon[s.id]} size={16} className="rail-ic" />
-                <span><b className="rail-n">{pad(i + 1)}</b> {s.label}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <div className="rail-foot">
-          <p className="rail-count mono" aria-live="polite">
-            <span className="visually-hidden">Chapter </span>{current > 0 && home ? pad(current) : "--"}<i>/{pad(sections.length)}</i>
-          </p>
-          <ThemeButton />
-        </div>
-      </nav>
+      <header className="hdr">
+        <div className="wrap hdr-in">
+          <Link to="/" className="hdr-name" aria-label={`${site.name}, home`}>{site.name}</Link>
 
-      <header className="topbar">
-        <Link to="/" className="topbar-name" aria-label="Seranjivi K, home">{site.name}</Link>
-        {home && current > 0 && <p className="topbar-chapter mono" aria-hidden="true">{pad(current)} / {pad(sections.length)} · {sections[current - 1].label}</p>}
-        <div className="topbar-actions">
-          <ThemeButton />
-          <button type="button" className="menu-btn" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
-            {open ? "Close" : "Menu"}
-          </button>
+          <nav className="hdr-nav" aria-label="Sections">
+            <ul>
+              {sections.map((s) => (
+                <li key={s.id}>
+                  <Link to={`/#${s.id}`} className={active === s.id && home ? "on" : ""} aria-current={active === s.id && home ? "true" : undefined}>{s.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="hdr-actions">
+            <p className="hdr-count mono" aria-live="polite">
+              <span className="visually-hidden">Chapter </span>{home && current > 0 ? pad(current) : "--"}<i> / {pad(sections.length)}</i>
+            </p>
+            <ThemeButton />
+            <Link to="/#contact" className="btn btn-sm hdr-talk">Let&apos;s Talk</Link>
+            <button type="button" className="menu-btn" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
+              {open ? "Close" : "Menu"}
+            </button>
+          </div>
         </div>
       </header>
 
       <div id="mobile-menu" data-lenis-prevent className={`menu ${open ? "open" : ""}`} hidden={!open}>
         <ul>
           {sections.map((s) => (
-            <li key={s.id}><Link to={`/#${s.id}`} onClick={() => setOpen(false)}><Glyph icon={navIcon[s.id]} size={26} className="menu-ic" />{s.label}</Link></li>
+            <li key={s.id}><Link to={`/#${s.id}`} onClick={() => setOpen(false)}><Glyph icon={navIcon[s.id]} size={24} className="menu-ic" />{s.label}</Link></li>
           ))}
           <li><a href={site.resume} download onClick={() => setOpen(false)}>Resume</a></li>
         </ul>

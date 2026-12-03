@@ -14,7 +14,7 @@
 .sys-panel { display: grid; gap: 1.2rem; align-content: start; min-width: 0; }
 .sys-name { font-size: var(--step-2); }
 .sys-body { display: grid; gap: 1.4rem; align-items: start; }
-.sys-info { display: grid; gap: 0.7rem; align-content: start; padding: 1.1rem; border: 1px solid var(--rule-strong); background: var(--paper-2); border-radius: var(--radius); }
+.sys-info { display: grid; gap: 0.7rem; align-content: start; padding: var(--card-pad); border: 1px solid var(--line); background: var(--paper-2); border-radius: var(--radius-card); }
 .sys-layers { display: grid; gap: 0.3rem; }
 .sys-layers li { display: flex; gap: 0.7rem; align-items: baseline; font-weight: 600; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); }
 .sys-layers .mono { color: var(--signal); }

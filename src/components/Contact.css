@@ -16,9 +16,9 @@
 .ct-status { min-height: 1.5rem; font-weight: 600; }
 .ct-status.ok { color: var(--pine); }
 .ct-status.err { color: var(--accent-text); }
-.ct-card { display: grid; gap: 0.7rem; padding: 1.1rem; border: 1px solid var(--rule-strong); background: var(--paper-2); border-radius: var(--radius); }
+.ct-card { display: grid; gap: 0.7rem; padding: var(--card-pad); border: 1px solid var(--line); background: var(--paper-2); border-radius: var(--radius-card); }
 .ct-where { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; }
 .ct-where .gl { color: var(--signal); }
 .ct-logos { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .ct-logos li { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
-.ct-name { font: 800 1.6rem/1 var(--font-display); text-transform: uppercase; }
+.ct-name { font: 800 1.35rem/1.15 var(--font-display); letter-spacing: -0.025em; }

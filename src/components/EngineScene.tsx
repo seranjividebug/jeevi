@@ -2,11 +2,13 @@ import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Html, Lightformer, OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
+import { readTokens } from "../lib/tokens";
 import { useGlowTexture } from "../lib/glow";
 
-const ACCENT = "#ff693d";
-const ICE = "#e9f0f5";
-const NAVY = "#172c45";
+const T = readTokens();
+const ACCENT = T.accent;
+const ICE = T.onDark;
+const NAVY = T.dark;
 
 export const engineLabels = ["Power Apps", "Power Automate", "Zvolv", "Mendix", "n8n", "Flutter", "Claude AI", "REST APIs"];
 const NODES = 14;
@@ -76,7 +78,7 @@ function Engine({ reduced }: { reduced: boolean }) {
       {/* Glass shell, metal lattice, glowing core */}
       <mesh>
         <sphereGeometry args={[1.12, 64, 64]} />
-        <meshPhysicalMaterial color="#d8e8f4" transmission={0.92} thickness={0.9} roughness={0.04} ior={1.25} clearcoat={1} envMapIntensity={1.6} transparent />
+        <meshPhysicalMaterial color={T.glassLight} transmission={0.92} thickness={0.9} roughness={0.04} ior={1.25} clearcoat={1} envMapIntensity={1.6} transparent />
       </mesh>
       <mesh ref={inner}>
         <icosahedronGeometry args={[0.66, 1]} />

@@ -13,9 +13,9 @@
 .pr-track button:hover:not(.on) { background: var(--paper-2); }
 .pr-panel { display: grid; gap: 1.6rem 3rem; align-content: start; animation: fadein 0.4s var(--ease); }
 .pr-main { display: grid; gap: 0.9rem; max-width: 40rem; align-content: start; }
-.pr-aside { align-self: start; display: grid; gap: 0.9rem; align-content: start; justify-items: start; padding: 1.2rem; border: 1px solid var(--rule-strong); background: var(--paper-2); border-radius: var(--radius); }
-.pr-big { display: grid; place-items: center; width: 4.6rem; height: 4.6rem; background: var(--ink); color: var(--paper); border-radius: var(--radius); }
-.pr-big .gl { color: var(--paper); }
+.pr-aside { align-self: start; display: grid; gap: 0.9rem; align-content: start; justify-items: start; padding: var(--card-pad); border: 1px solid var(--line); background: var(--paper-2); border-radius: var(--radius-card); }
+.pr-big { display: grid; place-items: center; width: 4.6rem; height: 4.6rem; background: var(--accent-soft); color: var(--accent); border-radius: 16px; }
+.pr-big .gl { color: var(--accent); }
 .pr-dots { display: flex; gap: 0.4rem; }
 .pr-dots li { width: 1.6rem; height: 4px; background: var(--rule-strong); opacity: 0.4; }
 .pr-dots li.past { opacity: 1; background: var(--ink); }

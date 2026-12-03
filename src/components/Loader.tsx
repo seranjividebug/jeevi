@@ -38,8 +38,8 @@ export default function Loader() {
     const fonts = document.fonts;
     if (fonts) {
       Promise.all([
-        fonts.load("800 1em \"Big Shoulders Display Variable\""),
-        fonts.load("400 1em \"Hanken Grotesk Variable\""),
+        fonts.load("800 1em \"Plus Jakarta Sans\""),
+        fonts.load("400 1em \"Plus Jakarta Sans\""),
         fonts.ready,
       ])
         .catch(() => undefined)

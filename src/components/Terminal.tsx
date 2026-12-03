@@ -106,7 +106,7 @@ export default function Terminal() {
   }
 
   return (
-    <section className="section" id="command" aria-labelledby="tm-h">
+    <section className="section alt" id="command" aria-labelledby="tm-h">
       <div className="wrap">
         <ChapterHead id="command" label="Command centre" headingId="tm-h">Prefer a keyboard? Navigate from here.</ChapterHead>
         <p className="lede">A working shell for this portfolio. Every command does something real: open a case study, jump to a section, download the resume or switch theme.</p>

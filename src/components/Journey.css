@@ -10,7 +10,7 @@
 .f-ic { color: var(--signal); align-self: center; }
 .certs { display: grid; gap: 0.6rem; }
 .certs ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.certs li { display: inline-flex; align-items: center; gap: 0.45rem; border: 1px solid var(--rule-strong); border-radius: var(--radius); padding: 0.4rem 0.7rem; font-size: 0.85rem; font-weight: 600; background: var(--paper-2); }
+.certs li { display: inline-flex; align-items: center; gap: 0.45rem; border: 1px solid var(--line); border-radius: 14px; padding: 0.4rem 0.7rem; font-size: 0.85rem; font-weight: 600; background: var(--paper-2); }
 .c-ic { color: var(--signal); }
 
 /* Career strip: proportional bar of roles over time */
@@ -27,7 +27,7 @@
 .tl { border-top: 1px solid var(--rule-strong); position: relative; }
 .tl-item { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.4rem 1rem; padding: 1.6rem 0; border-bottom: 1px solid var(--rule); position: relative; }
 .tl-when { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; }
-.tl-mark { grid-column: 1; grid-row: 2; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid var(--rule-strong); border-radius: 50%; background: var(--surface); z-index: 1; }
+.tl-mark { grid-column: 1; grid-row: 2; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 0; border-radius: 14px; background: var(--accent-soft); z-index: 1; }
 .tl-mark .gl { color: var(--signal); }
 .tl-what { grid-column: 2; grid-row: 2; min-width: 0; }
 @media (min-width: 48rem) {
@@ -37,7 +37,7 @@
   .tl-what { grid-column: 3; grid-row: 1; }
   .tl-item:not(:last-child) .tl-mark::after { left: calc(14rem + 1.6rem + 1.3rem); top: 4.2rem; }
 }
-.tl-when .display { font-size: var(--step-2); color: var(--signal); }
+.tl-when .display { font-size: var(--step-2); color: var(--accent-text); }
 .tl-what h3 { font: 700 var(--step-1)/1.2 var(--font-body); }
 .tl-points { display: grid; gap: 0.5rem; margin-top: 0.9rem; }
 .tl-points li { padding-left: 1.3rem; position: relative; max-width: 42rem; color: var(--ink-2); }
@@ -45,10 +45,10 @@
 .tl-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
 .tl-tech .tag { display: inline-flex; align-items: center; gap: 0.4rem; border-color: var(--rule); font-size: 0.78rem; padding: 0.15rem 0.6rem 0.15rem 0.45rem; }
 
-.portrait figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem 1rem 0.7rem; color: #e9f0f5; background: linear-gradient(0deg, rgb(23 44 69 / 0.92), rgb(23 44 69 / 0)); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.74rem; }
+.portrait figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem 1rem 0.7rem; color: var(--on-dark); background: linear-gradient(0deg, color-mix(in srgb, var(--dark) 92%, transparent), color-mix(in srgb, var(--dark) 0%, transparent)); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.74rem; }
 .about-row { display: grid; gap: 1.2rem; align-items: start; }
 .about-copy { display: grid; gap: 1rem; }
 .about-copy p { max-width: 38rem; color: var(--ink-2); }
-.portrait { position: relative; margin: 0; border: 1px solid var(--rule-strong); border-radius: var(--radius); overflow: hidden; background: var(--dark); width: min(100%, 13rem); }
+.portrait { position: relative; margin: 0; border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; background: var(--dark); width: min(100%, 13rem); }
 .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; }
 @media (min-width: 40rem) { .about-row { grid-template-columns: minmax(0, 1fr) 13rem; gap: 1.6rem; } }

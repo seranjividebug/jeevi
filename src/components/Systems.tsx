@@ -11,7 +11,7 @@ export default function Systems() {
   const [i, setI] = useState(0);
   const p = projects[i];
   return (
-    <section className="section" id="systems" aria-labelledby="sys-h" data-tone="dark">
+    <section className="section alt" id="systems" aria-labelledby="sys-h">
       <div className="wrap">
         <ChapterHead id="systems" label="Architecture showcase" headingId="sys-h">How the systems fit together.</ChapterHead>
         <p className="lede">Pick a project to see its layers, from the people using it to the data underneath. Diagrams are simplified and conceptual.</p>

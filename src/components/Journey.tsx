@@ -22,7 +22,7 @@ const pct = (y: number) => `${((y - START) / (END - START)) * 100}%`;
 
 export default function Journey() {
   return (
-    <section className="section" id="journey" aria-labelledby="jr-h">
+    <section className="section alt" id="journey" aria-labelledby="jr-h">
       <div className="wrap">
         <ChapterHead id="journey" label="About and journey" headingId="jr-h">From XML data to AI-assisted workflows.</ChapterHead>
         <div className="about">

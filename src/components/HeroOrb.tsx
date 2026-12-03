@@ -2,11 +2,13 @@ import { useEffect, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Float, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
+import { readTokens } from "../lib/tokens";
 import { useGlowTexture } from "../lib/glow";
 
-const ACCENT = "#ff693d";
-const ICE = "#e9f0f5";
-const NAVY = "#172c45";
+const T = readTokens();
+const ACCENT = T.accent;
+const ICE = T.onDark;
+const NAVY = T.dark;
 
 /** Position on an ellipse around the orb, in the gaps between the five diagram nodes. */
 const around = (deg: number, z = 0): [number, number, number] => {
@@ -75,7 +77,7 @@ function Scene() {
         <mesh>
           <sphereGeometry args={[1, 96, 96]} />
           <meshPhysicalMaterial
-            color="#27486e"
+            color={T.glass}
             transparent
             opacity={0.5}
             roughness={0.06}

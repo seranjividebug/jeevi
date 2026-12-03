@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Briefcase, CalendarClock, FileDown, FolderKanban, Layers } from "lucide-react";
+import { Briefcase, CalendarClock, FileDown, FolderKanban, Layers } from "lucide-react";
 import SystemGraph from "./SystemGraph";
 import FlowStrip from "./FlowStrip";
 import TechTicker from "./TechTicker";
@@ -77,7 +77,7 @@ export default function Hero() {
             From enterprise applications and AI-powered automation to scalable digital products, I turn complex business challenges into meaningful technology solutions.
           </p>
           <div className="hero-cta">
-            <Link to="/#work" className="btn">View my work <Glyph icon={ArrowRight} size={18} /></Link>
+            <Link to="/#work" className="btn">View my work</Link>
             <a href={site.resume} download className="btn btn-ghost"><Glyph icon={FileDown} size={18} />Resume</a>
             <Link to="/#contact" className="link">Contact me</Link>
           </div>

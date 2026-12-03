@@ -14,7 +14,7 @@
 }
 .sk-panel { display: grid; gap: 1.2rem; align-content: start; min-width: 0; }
 .sk-head { display: flex; gap: 1rem; align-items: flex-start; }
-.sk-badge { flex: none; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border: 1px solid var(--rule-strong); background: var(--paper-2); color: var(--signal); border-radius: var(--radius); }
+.sk-badge { flex: none; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border: 0; background: var(--accent-soft); color: var(--signal); border-radius: 16px; }
 .sk-badge .gl { color: var(--signal); }
 .sk-name { font-size: var(--step-2); margin-bottom: 0.2rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }

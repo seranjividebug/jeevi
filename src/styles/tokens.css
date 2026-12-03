@@ -4,7 +4,6 @@
    Derived values are written out as literals: a var() inside another custom property would not re-resolve
    inside a dark section. */
 :root {
-  --bg: #e9f0f5;
   --ink: #172c45;
   --accent: #ff693d;
 
@@ -26,27 +25,40 @@
   --pine: #1c4b3c;
   --sel: rgb(255 105 61 / 0.3);
 
-  --font-display: "Big Shoulders Display Variable", "Arial Narrow", Impact, sans-serif;
-  --font-body: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Fixed colours used by dark surfaces, the 3D scenes and the card art. Same values as before, now named. */
+  --black: #000000;
+  --dark-deep: #0f1e31;
+  --on-dark-muted: #9fb0c2;
+  --on-dark-faint: #7f91a5;
+  --accent-tint: #f3b9a8;
+  --glass: #27486e;
+  --glass-light: #d8e8f4;
+  --card-face: #dce5ec;
+  --card-box: #ffffff;
+  --shade: #08121f;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
   --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
-  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
-  --step-2: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
-  --step-3: clamp(2.4rem, 1.6rem + 3.6vw, 4.4rem);
+  --step-1: clamp(1.1rem, 1.05rem + 0.3vw, 1.25rem);
+  --step-2: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem);
+  --step-3: clamp(1.7rem, 1.3rem + 1.4vw, 2.4rem);
   --step-4: clamp(3.2rem, 1.2rem + 8.4vw, 7rem);
 
   --gutter: clamp(1.1rem, 4vw, 3rem);
   --rail: 0px;
   --maxw: 84rem;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --radius: 3px;
+  --radius: 12px;
+  --radius-card: 22px;
+  --card-pad: clamp(1.5rem, 1.2rem + 1vw, 2rem);
 }
 
 /* Whole-site dark theme (the theme toggle): a deeper navy than the dark sections, so bands still read. */
 [data-theme="dark"] {
-  --bg: #0e1b2c;
   --paper: #0e1b2c;
   --paper-2: #1b2a3d;
   --surface: #172c45;
@@ -79,6 +91,12 @@
   color: var(--ink);
 }
 
-@media (min-width: 64rem) {
-  :root { --rail: 5.5rem; }
+
+/* Semantic names for the same palette. Declared on every element that redefines the palette, so they re-resolve there. */
+:root, [data-theme="dark"], [data-tone="dark"] {
+  --bg: var(--paper);
+  --bg-alt: var(--paper-2);
+  --text: var(--ink);
+  --text-muted: var(--ink-2);
+  --shadow-soft: 0 18px 40px -22px color-mix(in srgb, var(--ink) 55%, transparent);
 }

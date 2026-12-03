@@ -12,15 +12,15 @@
 .eng-static { position: absolute; inset: 0; width: 100%; height: 100%; }
 .es-ring { fill: none; stroke: var(--ink); stroke-opacity: 0.4; stroke-width: 1; }
 .es-ring.dash { stroke-dasharray: 3 5; }
-.es-shell { fill: rgb(233 240 245 / 0.1); stroke: var(--ink); stroke-opacity: 0.7; }
+.es-shell { fill: color-mix(in srgb, var(--on-dark) 10%, transparent); stroke: var(--ink); stroke-opacity: 0.7; }
 .es-core { fill: var(--signal); }
 .es-node { fill: var(--signal); }
 .es-pill { fill: var(--surface); stroke: var(--rule-strong); stroke-opacity: 0.5; }
 .es-text { fill: var(--ink); font: 600 9.5px var(--font-body); }
 
-.eng-pill { display: inline-block; white-space: nowrap; padding: 0.3rem 0.75rem; border-radius: 99px; background: rgb(23 44 69 / 0.78); color: #e9f0f5; border: 1px solid rgb(233 240 245 / 0.4); font: 600 0.74rem var(--font-body); letter-spacing: 0.02em; backdrop-filter: blur(2px); }
+.eng-pill { display: inline-block; white-space: nowrap; padding: 0.3rem 0.75rem; border-radius: 99px; background: color-mix(in srgb, var(--dark) 78%, transparent); color: var(--on-dark); border: 1px solid color-mix(in srgb, var(--on-dark) 40%, transparent); font: 600 0.74rem var(--font-body); letter-spacing: 0.02em; backdrop-filter: blur(2px); }
 
-.eng-hint { position: absolute; left: 50%; bottom: 0.4rem; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.9rem; border: 1px solid var(--rule-strong); border-radius: 99px; color: var(--ink); background: rgb(23 44 69 / 0.7); text-transform: uppercase; letter-spacing: 0.08em; pointer-events: none; animation: hintnudge 2.4s var(--ease) infinite; }
+.eng-hint { position: absolute; left: 50%; bottom: 0.4rem; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.9rem; border: 1px solid var(--rule-strong); border-radius: 99px; color: var(--ink); background: color-mix(in srgb, var(--dark) 70%, transparent); text-transform: uppercase; letter-spacing: 0.08em; pointer-events: none; animation: hintnudge 2.4s var(--ease) infinite; }
 .eng-hint .gl { color: var(--signal); }
 @keyframes hintnudge { 0%, 100% { transform: translateX(-50%); } 50% { transform: translateX(calc(-50% + 8px)); } }
 @media (prefers-reduced-motion: reduce) { .eng-hint { animation: none; } }

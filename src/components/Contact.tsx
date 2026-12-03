@@ -1,7 +1,7 @@
 import ChapterHead from "./ChapterHead";
 import { useState, type FormEvent } from "react";
 import { site } from "../data/site";
-import { FileDown, Mail, MapPin, Phone, Send, Users } from "lucide-react";
+import { FileDown, Mail, MapPin, Phone, Users } from "lucide-react";
 import { Glyph, TechIcon } from "./icons";
 import "./Contact.css";
 
@@ -68,7 +68,7 @@ export default function Contact() {
             <label>Email<input name="email" type="email" required autoComplete="email" maxLength={120} /></label>
             <label>Message<textarea name="message" required rows={5} maxLength={2000} /></label>
             <input name="botcheck" type="checkbox" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
-            <button className="btn" type="submit" disabled={st.s === "sending"}>{st.s === "sending" ? "Sending…" : <>Send message <Glyph icon={Send} size={17} /></>}</button>
+            <button className="btn" type="submit" disabled={st.s === "sending"}>{st.s === "sending" ? "Sending…" : "Send message"}</button>
             <p className={`ct-status ${st.s}`} role="status" aria-live="polite">{st.msg}</p>
           </form>
         </div>
