@@ -26,6 +26,7 @@ const stats = [
 export default function Hero() {
   const reduced = useReducedMotion();
   const h1 = useRef<HTMLHeadingElement>(null);
+  const top = useRef<HTMLDivElement>(null);
 
   // Letters near the pointer turn to the signal colour. Colour only, so the layout never shifts.
   useEffect(() => {
@@ -45,6 +46,8 @@ export default function Hero() {
     const move = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
       px = e.clientX; py = e.clientY;
+      top.current?.style.setProperty("--px", ((e.clientX / window.innerWidth - 0.5) * 2).toFixed(3));
+      top.current?.style.setProperty("--py", ((e.clientY / window.innerHeight - 0.5) * 2).toFixed(3));
       if (!raf) raf = requestAnimationFrame(paint);
     };
     const leave = () => { px = py = -999; if (!raf) raf = requestAnimationFrame(paint); };
@@ -56,6 +59,7 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title" data-tone="dark">
+      <div className="hero-top" ref={top}>
       <div className="hero-bands" aria-hidden="true"><span /><span /><span /></div>
       <div className="wrap hero-grid">
         <div className="hero-copy">
@@ -81,7 +85,26 @@ export default function Hero() {
             <span className="explore-line" aria-hidden="true" />Scroll to explore
           </a>
         </div>
-        <div className="hero-visual"><SystemGraph /><FlowStrip /></div>
+        <figure className="hero-me">
+          <img
+            src={`${import.meta.env.BASE_URL}me-cutout.webp`}
+            srcSet={`${import.meta.env.BASE_URL}me-cutout.webp 1x, ${import.meta.env.BASE_URL}me-cutout@2x.webp 2x`}
+            width={1097}
+            height={1200}
+            alt="Seranjivi K, smiling slightly, in a dark suit and tie"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </figure>
+      </div>
+      </div>
+      <div className="wrap hero-eco">
+        <div className="eco-copy">
+          <p className="mono eco-k">How it connects</p>
+          <p className="eco-t">Applications, APIs, data, AI and automation, joined around one business process. Hover or tap a node to trace its connections.</p>
+          <FlowStrip />
+        </div>
+        <div className="hero-visual"><SystemGraph /></div>
       </div>
       <div className="wrap">
         <ul className="hero-stats">

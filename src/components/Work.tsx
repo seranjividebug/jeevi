@@ -8,6 +8,7 @@ import { useTransitionNavigate } from "../hooks/hooks";
 import { Glyph, TechIcon, categoryIcon, hasIcon } from "./icons";
 import Thumb from "./Thumbs";
 import Lightbox from "./Lightbox";
+import Helix from "./Helix";
 import "./Work.css";
 
 const MAX_LOGOS = 5;
@@ -35,6 +36,9 @@ export default function Work() {
           </div>
         </div>
 
+      </div>
+      <Helix />
+      <div className="wrap">
         <div className="filters" role="group" aria-label="Filter projects by category">
           <button className={cat === "all" ? "on" : ""} aria-pressed={cat === "all"} onClick={() => setCat("all")}>All <span className="mono">{projects.length}</span></button>
           {categories.map((c) => {

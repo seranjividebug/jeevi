@@ -132,12 +132,13 @@
 .orb.live .orb-fallback { opacity: 0; }
 
 /* Diagonal accent bands behind the hero */
-.hero-bands { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.hero-top { position: relative; overflow: hidden; }
+.hero-bands { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -8px), 0); transition: transform 0.5s var(--ease); }
 .hero-bands span { position: absolute; left: -20%; width: 140%; transform-origin: center; }
-.hero-bands span:nth-child(1) { top: 56%; height: 7rem; background: rgb(255 105 61 / 0.13); transform: rotate(-14deg); }
-.hero-bands span:nth-child(2) { top: 56%; height: 3px; margin-top: 8.2rem; background: var(--signal); transform: rotate(-14deg); opacity: 0.9; }
-.hero-bands span:nth-child(3) { top: 56%; height: 1px; margin-top: 9.4rem; background: var(--signal); transform: rotate(-14deg); opacity: 0.45; }
-.hero > .wrap, .hero > .ticker { position: relative; z-index: 1; }
+.hero-bands span:nth-child(1) { top: 50%; height: 7rem; background: rgb(255 105 61 / 0.13); transform: rotate(-14deg); }
+.hero-bands span:nth-child(2) { top: 50%; height: 3px; margin-top: 8.2rem; background: var(--signal); transform: rotate(-14deg); opacity: 0.9; }
+.hero-bands span:nth-child(3) { top: 50%; height: 1px; margin-top: 9.4rem; background: var(--signal); transform: rotate(-14deg); opacity: 0.45; }
+.hero > .wrap, .hero > .ticker, .hero-top > .wrap { position: relative; z-index: 1; }
 
 /* Scroll cue */
 .explore { display: inline-flex; align-items: center; gap: 0.8rem; margin-top: 2rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); text-decoration: none; min-height: 2.75rem; }
@@ -149,3 +150,25 @@
 /* Hero entrance waits for the loader to lift */
 html[data-loading] .mask-in, html[data-loading] .hero-sub, html[data-loading] .hero-cta, html[data-loading] .hero-visual { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .explore-line::after { animation: none; transform: none; } }
+
+/* Photo cut-out: sits on the diagonal bands, rim-lit in the accent colour, with a slight parallax */
+.hero-grid { align-items: stretch; }
+.hero-copy { align-self: center; padding-bottom: 1rem; }
+.hero-me { position: relative; margin: 0; align-self: end; justify-self: center; height: clamp(24rem, 66vh, 41rem); display: flex; align-items: flex-end; justify-content: center; opacity: 0; animation: fadein 1.1s 0.45s var(--ease) forwards; }
+.hero-me img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: 50% 100%;
+  filter: drop-shadow(-2px -1px 0 rgb(255 105 61 / 0.6)) drop-shadow(0 0 26px rgb(255 105 61 / 0.32));
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 13%); mask-image: linear-gradient(to top, transparent 0, #000 13%);
+  transform: translate3d(calc(var(--px, 0) * 12px), calc(var(--py, 0) * 7px), 0); transition: transform 0.5s var(--ease); }
+html[data-loading] .hero-me { animation-play-state: paused; }
+
+/* The ecosystem diagram, now its own row under the photo */
+.hero-eco { display: grid; gap: 1.6rem; align-items: center; margin-top: clamp(1.5rem, 4vw, 3rem); }
+.eco-copy { display: grid; gap: 1rem; align-content: center; }
+.eco-k { color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.1em; }
+.eco-t { font-size: var(--step-1); line-height: 1.4; color: var(--ink-2); max-width: 30rem; }
+@media (min-width: 64rem) {
+  .hero-eco { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 3rem; }
+  .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+}
+@media (max-width: 63.99rem) { .hero-me { height: clamp(20rem, 52vh, 30rem); } }
+@media (prefers-reduced-motion: reduce) { .hero-me img, .hero-bands { transform: none; transition: none; } }

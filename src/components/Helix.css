@@ -1,0 +1,31 @@
+/* Helix ribbon: a pinned stage, about four screens of scroll. Built with CSS 3D (see Helix.tsx). */
+.hx { position: relative; height: 400vh; height: 400svh; margin-block: clamp(1.5rem, 4vw, 3rem); background: var(--paper); color: var(--ink); }
+.hx-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; --gcols: 3; }
+
+.hx-world { position: absolute; inset: 0; perspective: 1400px; perspective-origin: 50% 45%; pointer-events: none; }
+.hx-helix { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.hx-slot { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: translateY(calc((5.5 - var(--i)) * var(--step))); }
+.hx-slice { position: absolute; width: var(--sw); height: var(--ch); left: calc(var(--sw) * -0.5); top: calc(var(--ch) * -0.5); transform-style: preserve-3d; transform: rotateY(var(--a)) translateZ(var(--R)); }
+.hx-slice .f { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-size: var(--cw) var(--ch); background-repeat: no-repeat; background-color: #dce5ec; }
+.hx-slice .f.back { transform: rotateY(180deg); }
+.hx-slice .dim { position: absolute; inset: 0; background: #08121f; opacity: 0; }
+
+/* The grid the first six projects drop into */
+.hx-grid { position: relative; z-index: 2; width: min(78rem, 92%); display: grid; grid-template-columns: repeat(var(--gcols), minmax(0, 1fr)); gap: clamp(0.8rem, 2vw, 1.6rem); }
+.hx-g { display: grid; gap: 0.5rem; text-decoration: none; will-change: transform, opacity, filter; opacity: 0; }
+.hx-g .pic { display: block; aspect-ratio: 3 / 2; background: #dce5ec center / cover no-repeat; border: 1px solid var(--rule-strong); border-radius: var(--radius); transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease); }
+.hx-g:hover .pic, .hx-g:focus-visible .pic { transform: translateY(-4px); box-shadow: 0 16px 30px -18px rgb(0 0 0 / 0.7); }
+.hx-g .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.92rem; opacity: 0; }
+.hx-g .cap strong { font-weight: 700; }
+.hx-g .cap i { font-style: normal; color: var(--ink-3); }
+
+.hx-hint { position: absolute; left: 50%; bottom: 1.4rem; transform: translateX(-50%); z-index: 3; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); pointer-events: none; }
+@media (max-width: 43.75rem) { .hx-grid { width: 94%; } .hx-g .cap { font-size: 0.78rem; } }
+
+/* No 3D, or reduced motion: no pinning and no spin; the cards fade in as the grid */
+.hx.flat { height: auto; padding-block: clamp(2.5rem, 7vw, 4.5rem); }
+.hx.flat .hx-stage { position: static; height: auto; overflow: visible; }
+.hx.flat .hx-g { opacity: 0; transform: translateY(14px); transition: opacity 0.7s var(--ease) var(--d, 0s), transform 0.7s var(--ease) var(--d, 0s); }
+.hx.flat .hx-g .cap { opacity: 1; }
+.hx.flat.seen .hx-g { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .hx-g, .hx-g .pic { transition: none; } }
