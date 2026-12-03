@@ -1,3 +1,4 @@
+import ChapterHead from "./ChapterHead";
 import { useEffect, useRef, useState } from "react";
 import { projects, getProject } from "../data/projects";
 import { skillGroups } from "../data/skills";
@@ -107,14 +108,13 @@ export default function Terminal() {
   return (
     <section className="section" id="command" aria-labelledby="tm-h">
       <div className="wrap">
-        <p className="mono muted eyebrow">06 / Command centre</p>
-        <h2 id="tm-h" className="display section-title">Prefer a keyboard? Navigate from here.</h2>
+        <ChapterHead id="command" label="Command centre" headingId="tm-h">Prefer a keyboard? Navigate from here.</ChapterHead>
         <p className="lede">A working shell for this portfolio. Every command does something real: open a case study, jump to a section, download the resume or switch theme.</p>
 
         <div className="term-layout">
         <div className="term" onClick={() => inputRef.current?.focus()}>
           <div className="term-bar mono"><span className="term-title"><Glyph icon={TerminalSquare} size={15} />portfolio — shell</span><span>{lines.length} lines</span></div>
-          <div className="term-log" ref={logRef} role="log" aria-live="polite" aria-label="Terminal output" tabIndex={0}>
+          <div className="term-log" data-lenis-prevent ref={logRef} role="log" aria-live="polite" aria-label="Terminal output" tabIndex={0}>
             {lines.map((l, i) => (
               <p key={i} className={`t-${l.kind}`}>{l.kind === "in" ? <><span aria-hidden="true">$ </span>{l.text}</> : l.text}</p>
             ))}

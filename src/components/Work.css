@@ -1,7 +1,7 @@
 .eyebrow { margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.08em; }
 
 /* Two-column intro: the heading no longer sits alone on a wide empty row */
-.work-intro { display: grid; gap: 1.4rem 3rem; align-items: end; }
+.work-intro { display: grid; gap: 1.4rem 3rem; align-items: end; margin-top: 0.4rem; }
 .work-intro .section-title { margin-bottom: 0; }
 .work-side { display: grid; gap: 1.2rem; }
 .work-side .lede { font-size: var(--step-0); }
@@ -9,7 +9,7 @@
 .work-facts li { display: flex; align-items: center; gap: 0.5rem; font-size: var(--step--1); color: var(--ink-2); }
 .work-facts strong { font: 800 1.5rem/1 var(--font-display); color: var(--ink); }
 .work-facts .gl { color: var(--signal); }
-@media (min-width: 64rem) { .work-intro { grid-template-columns: 1.15fr 1fr; } }
+@media (min-width: 64rem) { .work-intro { grid-template-columns: 1fr 1fr; } }
 
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.8rem 0 1.4rem; }
 .filters button { display: inline-flex; align-items: center; gap: 0.45rem; border: 1px solid var(--rule-strong); border-radius: 99px; padding: 0.4rem 1rem; min-height: 2.75rem; font-weight: 600; transition: background 0.2s, color 0.2s; }
@@ -27,7 +27,7 @@
 .card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 28px -18px rgb(16 19 17 / 0.5); border-color: var(--ink); }
 .card-art { position: relative; display: block; background: var(--paper-2); border-bottom: 1px solid var(--rule-strong); padding: 0.9rem 1rem; aspect-ratio: 16 / 9; }
 .card-num { position: absolute; left: 0.8rem; top: 0.6rem; color: var(--accent-text); font-weight: 600; }
-.poc { position: absolute; right: 0.7rem; top: 0.6rem; font: 500 0.66rem var(--font-mono); font-style: normal; letter-spacing: 0.05em; border: 1px solid var(--signal); color: var(--accent-text); padding: 0.05rem 0.5rem; border-radius: 99px; text-transform: uppercase; background: var(--paper); }
+.poc { position: absolute; right: 0.7rem; bottom: 0.6rem; font: 500 0.66rem var(--font-mono); font-style: normal; letter-spacing: 0.05em; border: 1px solid var(--signal); color: var(--accent-text); padding: 0.05rem 0.5rem; border-radius: 99px; text-transform: uppercase; background: var(--paper); }
 .thumb { width: 100%; height: 100%; }
 .thumb .bx { fill: var(--surface); stroke: var(--ink); stroke-opacity: 0.55; stroke-width: 1; }
 .thumb .bx.on { fill: var(--ink); stroke: var(--ink); stroke-opacity: 1; }
@@ -80,3 +80,16 @@
   .cards > li:last-child:nth-child(odd) .card-body { justify-content: center; }
 }
 .poc.live-tag { border-color: var(--pine); color: var(--pine); }
+
+/* Preview button over the card art */
+.cards > li { position: relative; }
+.preview-btn { position: absolute; right: 0.7rem; top: 0.45rem; z-index: 2; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2rem; padding: 0 0.7rem; border: 1px solid var(--rule-strong); border-radius: 99px; background: var(--surface); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; transition: background 0.2s, color 0.2s; }
+.preview-btn:hover { background: var(--ink); color: var(--paper); }
+.swipe-hint { display: none; align-items: center; gap: 0.4rem; margin: 0 0 0.6rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; }
+
+/* Phones: a swipeable row of cards with snap points */
+@media (max-width: 39.99rem) {
+  .swipe-hint { display: flex; }
+  .cards { display: flex; gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.9rem; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .cards > li { flex: 0 0 84%; scroll-snap-align: start; }
+}

@@ -1,17 +1,9 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "../hooks/hooks";
+import { webglAvailable } from "../lib/webgl";
 
 // three.js is large, so the scene is its own chunk, loaded after first paint.
 const HeroOrb = lazy(() => import("./HeroOrb"));
-
-function webglAvailable(): boolean {
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
 
 /**
  * Decorative 3D orb behind the ecosystem diagram. Falls back to a flat CSS orb when motion is reduced,
@@ -43,7 +35,7 @@ export default function OrbLayer() {
       <div className="orb-fallback" />
       {mount && (
         <Suspense fallback={null}>
-          <HeroOrb visible={visible} onReady={() => setReady(true)} />
+          <HeroOrb visible={visible} onReady={() => { setReady(true); window.__orbReady = true; window.dispatchEvent(new Event("orb-ready")); }} />
         </Suspense>
       )}
     </div>

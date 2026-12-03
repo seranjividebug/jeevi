@@ -1,11 +1,13 @@
+import ChapterHead from "./ChapterHead";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, FolderKanban, Layers, Cpu } from "lucide-react";
+import { ArrowUpRight, Eye, FolderKanban, Layers, Cpu } from "lucide-react";
 import { projects } from "../data/projects";
 import { categories, type CategoryId } from "../data/types";
 import { useTransitionNavigate } from "../hooks/hooks";
 import { Glyph, TechIcon, categoryIcon, hasIcon } from "./icons";
 import Thumb from "./Thumbs";
+import Lightbox from "./Lightbox";
 import "./Work.css";
 
 const MAX_LOGOS = 5;
@@ -13,6 +15,7 @@ const MAX_LOGOS = 5;
 export default function Work() {
   const [cat, setCat] = useState<CategoryId | "all">("all");
   const go = useTransitionNavigate();
+  const [open, setOpen] = useState<number | null>(null);
   const shown = useMemo(() => projects.filter((p) => cat === "all" || p.categories.includes(cat)), [cat]);
   const label = (id: CategoryId) => categories.find((c) => c.id === id)?.label ?? id;
   const techCount = new Set(projects.flatMap((p) => p.stack)).size;
@@ -20,9 +23,8 @@ export default function Work() {
   return (
     <section className="section work" id="work" aria-labelledby="work-h">
       <div className="wrap">
-        <p className="mono muted eyebrow">01 / Selected work</p>
+        <ChapterHead id="work" label="Selected work" headingId="work-h">Ten projects, one habit: make the process run itself.</ChapterHead>
         <div className="work-intro">
-          <h2 id="work-h" className="display section-title">Ten projects, one habit: make the process run itself.</h2>
           <div className="work-side">
             <p className="lede">Open any entry for the problem, the solution, my contribution, the architecture and a conceptual mockup. No client data or screenshots are shown.</p>
             <ul className="work-facts">
@@ -46,8 +48,9 @@ export default function Work() {
         </div>
 
         <p className="visually-hidden" aria-live="polite">{shown.length} projects shown</p>
-        <ol className="cards">
-          {shown.map((p) => {
+        <p className="swipe-hint mono" aria-hidden="true">Swipe the grid <ArrowUpRight size={14} strokeWidth={1.8} /></p>
+        <ol className="cards" data-lenis-prevent-touch>
+          {shown.map((p, si) => {
             const n = projects.indexOf(p) + 1;
             const logos = p.stack.filter(hasIcon);
             return (
@@ -82,11 +85,19 @@ export default function Work() {
                     </span>
                   </span>
                 </Link>
+                <button type="button" className="preview-btn mono" onClick={() => setOpen(si)} aria-label={`Preview ${p.name}`}><Eye size={14} strokeWidth={1.8} aria-hidden="true" />Preview</button>
               </li>
             );
           })}
         </ol>
       </div>
+      <Lightbox
+        project={open === null ? null : shown[open] ?? null}
+        index={open ?? 0}
+        total={shown.length}
+        onClose={() => setOpen(null)}
+        onStep={(d) => setOpen((i) => (i === null ? null : (i + d + shown.length) % shown.length))}
+      />
     </section>
   );
 }

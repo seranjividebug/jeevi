@@ -88,7 +88,7 @@
 .hero-stats { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2.4rem; border-top: 1px solid var(--rule-strong); }
 .hero-stats li { display: grid; grid-template-columns: auto 1fr; column-gap: 0.7rem; align-items: center; padding: 1rem 0.8rem 1rem 0; border-bottom: 1px solid var(--rule); }
 .stat-ic { color: var(--signal); grid-row: span 2; }
-.stat-v { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); line-height: 1; }
+.stat-v { font-size: clamp(2.4rem, 1.6rem + 2.8vw, 4rem); line-height: 1; font-variant-numeric: tabular-nums; }
 .stat-l { font-size: var(--step--1); color: var(--ink-3); }
 
 /* Technology ticker: the transition into Work */
@@ -130,3 +130,22 @@
   background: radial-gradient(circle, rgb(255 105 61 / 0.95) 0 16%, rgb(255 105 61 / 0.3) 32%, rgb(39 72 110 / 0.65) 58%, rgb(39 72 110 / 0) 61%);
   transition: opacity 1s var(--ease); }
 .orb.live .orb-fallback { opacity: 0; }
+
+/* Diagonal accent bands behind the hero */
+.hero-bands { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.hero-bands span { position: absolute; left: -20%; width: 140%; transform-origin: center; }
+.hero-bands span:nth-child(1) { top: 56%; height: 7rem; background: rgb(255 105 61 / 0.13); transform: rotate(-14deg); }
+.hero-bands span:nth-child(2) { top: 56%; height: 3px; margin-top: 8.2rem; background: var(--signal); transform: rotate(-14deg); opacity: 0.9; }
+.hero-bands span:nth-child(3) { top: 56%; height: 1px; margin-top: 9.4rem; background: var(--signal); transform: rotate(-14deg); opacity: 0.45; }
+.hero > .wrap, .hero > .ticker { position: relative; z-index: 1; }
+
+/* Scroll cue */
+.explore { display: inline-flex; align-items: center; gap: 0.8rem; margin-top: 2rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); text-decoration: none; min-height: 2.75rem; }
+.explore:hover { color: var(--ink); }
+.explore-line { position: relative; display: block; width: 3.4rem; height: 1px; background: var(--rule-strong); overflow: hidden; }
+.explore-line::after { content: ""; position: absolute; inset: 0; background: var(--signal); transform: translateX(-100%); animation: exploreline 2.2s var(--ease) infinite; }
+@keyframes exploreline { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
+
+/* Hero entrance waits for the loader to lift */
+html[data-loading] .mask-in, html[data-loading] .hero-sub, html[data-loading] .hero-cta, html[data-loading] .hero-visual { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .explore-line::after { animation: none; transform: none; } }

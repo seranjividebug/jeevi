@@ -1,3 +1,4 @@
+import ChapterHead from "./ChapterHead";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { projects } from "../data/projects";
@@ -12,8 +13,7 @@ export default function Systems() {
   return (
     <section className="section" id="systems" aria-labelledby="sys-h" data-tone="dark">
       <div className="wrap">
-        <p className="mono muted eyebrow">02 / Architecture showcase</p>
-        <h2 id="sys-h" className="display section-title">How the systems fit together.</h2>
+        <ChapterHead id="systems" label="Architecture showcase" headingId="sys-h">How the systems fit together.</ChapterHead>
         <p className="lede">Pick a project to see its layers, from the people using it to the data underneath. Diagrams are simplified and conceptual.</p>
         <div className="sys">
           <div className="sys-tabs" role="tablist" aria-label="Project architecture" aria-orientation="vertical">

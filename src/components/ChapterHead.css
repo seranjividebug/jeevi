@@ -1,0 +1,11 @@
+.chapter-no strong { color: var(--accent-text); font-weight: 600; }
+.chapter-rule { display: block; height: 1px; background: var(--rule-strong); margin: 0 0 1.1rem; transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease); }
+.chapter .eyebrow { margin-bottom: 0.7rem; }
+.ct-mask { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.ct-in { display: block; transform: translateY(108%); transition: transform 1.05s var(--ease) 0.12s; }
+.chapter.in .chapter-rule { transform: none; }
+.chapter.in .ct-in { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .chapter-rule { transform: none; }
+  .ct-in { transform: none; }
+}

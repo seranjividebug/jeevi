@@ -1,0 +1,26 @@
+.eng { display: grid; gap: 2rem; margin-top: 1.4rem; align-items: center; }
+@media (min-width: 64rem) { .eng { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 3rem; } }
+.eng-copy { display: grid; gap: 1.1rem; align-content: start; }
+.eng-legend-h { margin-top: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.eng-legend { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.eng-legend li { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--rule); background: var(--surface); border-radius: 99px; padding: 0.3rem 0.85rem 0.3rem 0.6rem; font-size: 0.85rem; font-weight: 600; }
+
+.eng-stage { position: relative; width: 100%; max-width: 34rem; justify-self: center; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
+.eng-stage:active { cursor: grabbing; }
+.eng-canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 1s var(--ease); }
+.eng-canvas.live { opacity: 1; }
+.eng-static { position: absolute; inset: 0; width: 100%; height: 100%; }
+.es-ring { fill: none; stroke: var(--ink); stroke-opacity: 0.4; stroke-width: 1; }
+.es-ring.dash { stroke-dasharray: 3 5; }
+.es-shell { fill: rgb(233 240 245 / 0.1); stroke: var(--ink); stroke-opacity: 0.7; }
+.es-core { fill: var(--signal); }
+.es-node { fill: var(--signal); }
+.es-pill { fill: var(--surface); stroke: var(--rule-strong); stroke-opacity: 0.5; }
+.es-text { fill: var(--ink); font: 600 9.5px var(--font-body); }
+
+.eng-pill { display: inline-block; white-space: nowrap; padding: 0.3rem 0.75rem; border-radius: 99px; background: rgb(23 44 69 / 0.78); color: #e9f0f5; border: 1px solid rgb(233 240 245 / 0.4); font: 600 0.74rem var(--font-body); letter-spacing: 0.02em; backdrop-filter: blur(2px); }
+
+.eng-hint { position: absolute; left: 50%; bottom: 0.4rem; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.9rem; border: 1px solid var(--rule-strong); border-radius: 99px; color: var(--ink); background: rgb(23 44 69 / 0.7); text-transform: uppercase; letter-spacing: 0.08em; pointer-events: none; animation: hintnudge 2.4s var(--ease) infinite; }
+.eng-hint .gl { color: var(--signal); }
+@keyframes hintnudge { 0%, 100% { transform: translateX(-50%); } 50% { transform: translateX(calc(-50% + 8px)); } }
+@media (prefers-reduced-motion: reduce) { .eng-hint { animation: none; } }

@@ -1,3 +1,4 @@
+import ChapterHead from "./ChapterHead";
 import { useState } from "react";
 import { ClipboardCheck } from "lucide-react";
 import { stages } from "../data/process";
@@ -25,8 +26,7 @@ export default function Process() {
   return (
     <section className="section" id="process" aria-labelledby="pr-h">
       <div className="wrap">
-        <p className="mono muted eyebrow">05 / Beyond the code</p>
-        <h2 id="pr-h" className="display section-title">How I take an idea to a system people trust.</h2>
+        <ChapterHead id="process" label="Beyond the code" headingId="pr-h">How I take an idea to a system people trust.</ChapterHead>
         <div className="pr">
           <div className="pr-track" role="tablist" aria-label="Process stages">
             {stages.map((x, k) => (

@@ -1,3 +1,4 @@
+import ChapterHead from "./ChapterHead";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { skillGroups, projectsForGroup, projectsForSkill } from "../data/skills";
@@ -18,8 +19,7 @@ export default function Skills() {
   return (
     <section className="section" id="skills" aria-labelledby="sk-h">
       <div className="wrap">
-        <p className="mono muted eyebrow">03 / Skills ecosystem</p>
-        <h2 id="sk-h" className="display section-title">Skills, tied to the work that used them.</h2>
+        <ChapterHead id="skills" label="Skills ecosystem" headingId="sk-h">Skills, tied to the work that used them.</ChapterHead>
         <p className="lede">Choose a category, then a skill, to see where it was applied. I list tools and where I used them, not self-scored levels.</p>
 
         <div className="sk">
@@ -77,7 +77,7 @@ export default function Skills() {
 
         <h3 className="display map-title" id="map-h">Capability map</h3>
         <p className="muted map-note">Each dot is a skill category used in a case study. It is generated from the project data, so it updates when the projects do.</p>
-        <div className="map-scroll" role="region" aria-labelledby="map-h" tabIndex={0}>
+        <div className="map-scroll" data-lenis-prevent role="region" aria-labelledby="map-h" tabIndex={0}>
           <table className="map">
             <thead>
               <tr>

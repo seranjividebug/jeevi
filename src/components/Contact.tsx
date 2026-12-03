@@ -1,3 +1,4 @@
+import ChapterHead from "./ChapterHead";
 import { useState, type FormEvent } from "react";
 import { site } from "../data/site";
 import { FileDown, Mail, MapPin, Phone, Send, Users } from "lucide-react";
@@ -43,8 +44,7 @@ export default function Contact() {
   return (
     <section className="section" id="contact" aria-labelledby="ct-h" data-tone="dark">
       <div className="wrap">
-        <p className="mono muted eyebrow">07 / Contact</p>
-        <h2 id="ct-h" className="display section-title">Let us build something that runs itself.</h2>
+        <ChapterHead id="contact" label="Contact" headingId="ct-h">Let us build something that runs itself.</ChapterHead>
         <div className="ct">
           <div className="ct-info">
             <p className="lede">Hiring for a low-code, automation or enterprise integration role, or have a process worth digitising? Write to me.</p>

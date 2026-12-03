@@ -40,6 +40,10 @@
         if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", t);
       } catch (e) {}
+      try {
+        // First visit in this session, on the home page: the loader will run.
+        if (!sessionStorage.getItem("loaded") && !location.hash && !/\/work\//.test(location.pathname)) document.documentElement.setAttribute("data-loading", "");
+      } catch (e) {}
     </script>
   </head>
   <body>

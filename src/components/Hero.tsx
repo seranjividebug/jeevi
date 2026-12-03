@@ -4,6 +4,7 @@ import { ArrowRight, Briefcase, CalendarClock, FileDown, FolderKanban, Layers } 
 import SystemGraph from "./SystemGraph";
 import FlowStrip from "./FlowStrip";
 import TechTicker from "./TechTicker";
+import CountUp from "./CountUp";
 import { Glyph } from "./icons";
 import { site } from "../data/site";
 import { projects } from "../data/projects";
@@ -14,11 +15,12 @@ import "./Hero.css";
 const lines = ["I build", "intelligent", "digital", "experiences."];
 
 // Every figure comes from the site's own data or from the owner's description of the work.
+const toolCount = skillGroups.reduce((n, g) => n + g.items.length, 0);
 const stats = [
-  { icon: CalendarClock, value: site.years, label: "Years building" },
-  { icon: FolderKanban, value: String(projects.length), label: "Case studies" },
-  { icon: Briefcase, value: "5+", label: "Apps for Tata Electronics" },
-  { icon: Layers, value: String(skillGroups.length), label: "Skill areas" },
+  { icon: CalendarClock, to: parseInt(site.years, 10), suffix: "", label: "Years building" },
+  { icon: FolderKanban, to: projects.length, suffix: "", label: "Case studies" },
+  { icon: Briefcase, to: 5, suffix: "+", label: "Apps for Tata Electronics" },
+  { icon: Layers, to: toolCount, suffix: "", label: "Tools and skills" },
 ];
 
 export default function Hero() {
@@ -54,6 +56,7 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title" data-tone="dark">
+      <div className="hero-bands" aria-hidden="true"><span /><span /><span /></div>
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <p className="hero-id"><strong>SERANJIVI K</strong><span>{site.title}</span><span className="hero-tag mono">{site.tagline}</span></p>
@@ -74,6 +77,9 @@ export default function Hero() {
             <a href={site.resume} download className="btn btn-ghost"><Glyph icon={FileDown} size={18} />Resume</a>
             <Link to="/#contact" className="link">Contact me</Link>
           </div>
+          <a href="/#work" className="explore mono" onClick={(e) => { e.preventDefault(); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}>
+            <span className="explore-line" aria-hidden="true" />Scroll to explore
+          </a>
         </div>
         <div className="hero-visual"><SystemGraph /><FlowStrip /></div>
       </div>
@@ -82,7 +88,7 @@ export default function Hero() {
           {stats.map((st) => (
             <li key={st.label}>
               <Glyph icon={st.icon} size={20} className="stat-ic" />
-              <span className="display stat-v">{st.value}</span>
+              <span className="display stat-v"><CountUp to={st.to} suffix={st.suffix} /></span>
               <span className="stat-l">{st.label}</span>
             </li>
           ))}

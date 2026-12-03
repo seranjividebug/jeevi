@@ -23,6 +23,7 @@ export const heroFacts = [
 
 export const sections = [
   { id: "work", label: "Work" },
+  { id: "engine", label: "Engine" },
   { id: "systems", label: "Systems" },
   { id: "skills", label: "Skills" },
   { id: "journey", label: "Journey" },

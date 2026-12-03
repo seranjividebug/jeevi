@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
@@ -13,7 +13,11 @@ import Footer from "./components/Footer";
 import Cursor from "./components/Cursor";
 import ProjectPage from "./components/ProjectPage";
 import NotFound from "./components/NotFound";
-import { useDocumentMeta } from "./hooks/hooks";
+import Loader from "./components/Loader";
+import Grain from "./components/Grain";
+import Engine from "./components/Engine";
+import { useDocumentMeta, useSmoothScroll } from "./hooks/hooks";
+import "lenis/dist/lenis.css";
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
@@ -21,18 +25,26 @@ function ScrollToHash() {
     if (hash) {
       const id = decodeURIComponent(hash.slice(1));
       const t = window.setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (window.__lenis) window.__lenis.scrollTo(el, { offset: -72 });
+        else el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       }, 60);
       return () => window.clearTimeout(t);
     }
-    window.scrollTo(0, 0);
+    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
   }, [pathname, hash]);
   return null;
 }
 
 function Layout() {
+  useSmoothScroll();
+  const [showLoader] = useState(() => document.documentElement.hasAttribute("data-loading"));
   return (
     <>
+      {showLoader && <Loader />}
+      <Grain />
       <a href="#main" className="skip">Skip to content</a>
       <Nav />
       <main id="main" tabIndex={-1}><Outlet /></main>
@@ -52,6 +64,7 @@ function Home() {
     <>
       <Hero />
       <Work />
+      <Engine />
       <Systems />
       <Skills />
       <Journey />

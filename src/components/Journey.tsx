@@ -1,3 +1,4 @@
+import ChapterHead from "./ChapterHead";
 import { Award, Briefcase, Building2, CalendarClock, Crosshair, GraduationCap, MapPin, Rocket } from "lucide-react";
 import { timeline } from "../data/timeline";
 import { site } from "../data/site";
@@ -22,8 +23,7 @@ export default function Journey() {
   return (
     <section className="section" id="journey" aria-labelledby="jr-h">
       <div className="wrap">
-        <p className="mono muted eyebrow">04 / About and journey</p>
-        <h2 id="jr-h" className="display section-title">From XML data to AI-assisted workflows.</h2>
+        <ChapterHead id="journey" label="About and journey" headingId="jr-h">From XML data to AI-assisted workflows.</ChapterHead>
         <div className="about">
           <div className="about-text">
             <p className="lede">I am a Senior Low-Code and Full-Stack Developer in {site.location}, with {site.years} years of experience turning business processes into reliable, secure digital workflows.</p>

@@ -46,3 +46,10 @@
   .rail-ic { display: block; transform: rotate(180deg); margin-bottom: 0.35rem; color: var(--ink-3); }
   .rail-list a { padding-block: 0.4rem; }
 }
+
+.topbar-chapter { display: none; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.7rem; }
+@media (min-width: 30rem) and (max-width: 63.99rem) { .topbar-chapter { display: block; } }
+.rail-n { font: 500 0.7rem var(--font-mono); color: var(--accent-text); }
+.rail-foot { display: grid; justify-items: center; gap: 0.4rem; }
+.rail-count { color: var(--ink); font-weight: 600; text-align: center; line-height: 1.1; }
+.rail-count i { display: block; font-style: normal; color: var(--ink-3); font-size: 0.68rem; }
