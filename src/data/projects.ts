@@ -88,7 +88,7 @@ export const projects: Project[] = [
     short: "A Flutter app, live on the App Store and Google Play, that brings UAE government statistics to the phone in English and Arabic with RTL support.",
     categories: ["mobile", "analytics", "integrations"],
     stack: ["Flutter", "iOS", "Android", "Node.js", "REST APIs", "Data Visualisation"],
-    live: { label: "Live on App Store & Google Play", appStore: "", googlePlay: "" },
+    live: { label: "Live on App Store & Google Play", appStore: "https://apps.apple.com/us/app/uae-stats/id6790822920", googlePlay: "https://play.google.com/store/apps/details?id=gov.fcsc.uaestats" },
     problem:
       "Official statistics are most useful when anyone can open them quickly, in their own language, on the device they carry.",
     solution:
