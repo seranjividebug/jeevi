@@ -16,8 +16,8 @@
 /* Career strip: proportional bar of roles over time */
 .strip { margin: 0 0 2.4rem; padding-bottom: 1.6rem; }
 .strip-bar { position: relative; height: 3.2rem; border-bottom: 1px solid var(--rule-strong); }
-.seg { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 0.6rem; background: var(--paper-2); border: 1px solid var(--rule-strong); border-bottom: 0; overflow: hidden; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
-.seg.now { background: var(--signal); border-color: var(--signal); color: var(--signal-ink); }
+.strip-seg { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 0.6rem; background: var(--paper-2); border: 1px solid var(--rule-strong); border-bottom: 0; overflow: hidden; font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+.strip-seg.now { background: var(--signal); border-color: var(--signal); color: var(--signal-ink); }
 .strip-axis { position: relative; height: 1.4rem; margin-top: 0.3rem; color: var(--ink-3); }
 .strip-axis span { position: absolute; top: 0; transform: translateX(-50%); font-size: 0.7rem; }
 .strip-axis span:first-child { transform: none; }

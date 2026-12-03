@@ -85,21 +85,24 @@ export const projects: Project[] = [
     slug: "fcsc-uae-statistics",
     name: "FCSC UAE Statistics",
     client: "Mobile analytics application",
-    short: "A Flutter app that brings UAE government statistics to the phone, in English and Arabic.",
+    short: "A Flutter app, live on the App Store and Google Play, that brings UAE government statistics to the phone in English and Arabic with RTL support.",
     categories: ["mobile", "analytics", "integrations"],
-    stack: ["Flutter", "Node.js", "REST APIs", "Data Visualisation"],
+    stack: ["Flutter", "iOS", "Android", "Node.js", "REST APIs", "Data Visualisation"],
+    live: { label: "Live on App Store & Google Play", appStore: "", googlePlay: "" },
     problem:
       "Official statistics are most useful when anyone can open them quickly, in their own language, on the device they carry.",
     solution:
-      "A mobile application that reads government statistical APIs and presents the data through interactive visualisations and dashboards, with English and Arabic support.",
+      "A mobile application that reads government statistical APIs and presents the data through interactive visualisations and dashboards, with English and Arabic support, including right-to-left (RTL) layout.",
     contribution: [
-      "Developing the Flutter application and its data presentation.",
-      "Integrating the government statistical APIs.",
-      "Working at SightSpectrum as Senior System Analyst; delivery is ongoing.",
+      "Built the Flutter application and its data presentation.",
+      "Shipped the app to production on the Apple App Store and Google Play.",
+      "Integrated the government statistical APIs.",
+      "Worked at SightSpectrum as Senior System Analyst.",
     ],
-    features: ["UAE government statistics integration", "Mobile application", "Interactive data visualisations", "English and Arabic support", "Statistical dashboards"],
+    features: ["UAE government statistics integration", "Shipped to production on iOS and Android", "Interactive data visualisations", "English and Arabic with RTL layout", "Statistical dashboards"],
     impact: [
       "Official data reachable in two languages from one mobile app.",
+      "Live in production on the Apple App Store and Google Play.",
     ],
     arch: {
       layers: ["Mobile", "Service", "Source"],

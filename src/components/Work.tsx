@@ -65,6 +65,7 @@ export default function Work() {
                     <Thumb kind={p.mock} />
                     <span className="mono card-num">{String(n).padStart(2, "0")}</span>
                     {p.poc && <em className="poc">Proof of concept</em>}
+                    {p.live && <em className="poc live-tag">Live on stores</em>}
                   </span>
                   <span className="card-body">
                     <span className="card-cats mono">

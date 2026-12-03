@@ -79,3 +79,4 @@
   .cards > li:last-child:nth-child(odd) .card-art { flex: 0 0 42%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--rule-strong); }
   .cards > li:last-child:nth-child(odd) .card-body { justify-content: center; }
 }
+.poc.live-tag { border-color: var(--pine); color: var(--pine); }

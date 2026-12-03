@@ -22,3 +22,8 @@
 
 .tag-ic { display: inline-flex; align-items: center; gap: 0.4rem; padding-left: 0.5rem; }
 .tag-ic .gl { color: var(--signal); }
+.live { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; margin-top: 1.2rem; }
+.live-badge { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--pine); color: var(--pine); border-radius: 99px; padding: 0.25rem 0.85rem; font: 600 0.78rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; }
+.live-badge i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--pine); }
+.stores { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.stores .btn { min-height: 2.75rem; padding: 0.5rem 1.1rem; }

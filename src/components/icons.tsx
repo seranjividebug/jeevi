@@ -1,6 +1,6 @@
 import type { ComponentType, SVGProps } from "react";
 import {
-  siAngular, siClaude, siFigma, siFlutter, siGit, siGithub, siGooglesheets, siHtml5, siJavascript, siMysql,
+  siAndroid, siAngular, siApple, siAppstore, siClaude, siFigma, siFlutter, siGit, siGithub, siGooglesheets, siGoogleplay, siHtml5, siJavascript, siMysql,
   siN8n, siNodedotjs, siOllama, siPostgresql, siPython, siQlik, siReact, siTypescript, siWebflow,
 } from "simple-icons";
 import {
@@ -28,7 +28,9 @@ const registry: Record<string, Entry> = {
   html: b(siHtml5), css: l(Palette),
   "node.js": b(siNodedotjs), python: b(siPython), postgresql: b(siPostgresql), mysql: b(siMysql), flutter: b(siFlutter),
   git: b(siGit), github: b(siGithub), figma: b(siFigma), "qlik sense": b(siQlik), n8n: b(siN8n),
-  "google sheets": b(siGooglesheets), ollama: b(siOllama), "claude ai": b(siClaude), webflow: b(siWebflow),
+  "google sheets": b(siGooglesheets), ios: b(siApple), android: b(siAndroid), "app store": b(siAppstore), "google play": b(siGoogleplay),
+  "ai agents (claude api)": b(siClaude), "claude code": b(siClaude), "generative ai": l(BrainCircuit),
+  "app store / play store deployment": b(siAppstore), ollama: b(siOllama), "claude ai": b(siClaude), webflow: b(siWebflow),
   "power apps": { src: powerApps, label: "Power Apps" },
   "azure devops": { src: azureDevops, label: "Azure DevOps" },
   "amazon redshift": { src: redshift, label: "Amazon Redshift" },

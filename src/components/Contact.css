@@ -21,3 +21,4 @@
 .ct-where .gl { color: var(--signal); }
 .ct-logos { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .ct-logos li { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); }
+.ct-name { font: 800 1.6rem/1 var(--font-display); text-transform: uppercase; }

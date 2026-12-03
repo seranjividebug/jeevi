@@ -45,8 +45,8 @@ function Layout() {
 
 function Home() {
   useDocumentMeta(
-    "Seranjivi K · Senior Low-Code & AI Automation Developer",
-    "Portfolio of Seranjivi K, a Senior Low-Code and AI Automation Developer in Chennai with 4+ years building enterprise applications, workflow automation and integrations.",
+    "Seranjivi K (Siran Jeevi) · Senior Low-Code & Full-Stack Developer",
+    "Portfolio of Seranjivi K (Siran Jeevi), a Senior Low-Code and Full-Stack Developer in Chennai with 5 years building enterprise applications, workflow automation, mobile apps and integrations.",
   );
   return (
     <>

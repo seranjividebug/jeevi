@@ -56,7 +56,7 @@ export default function Hero() {
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="hero-id"><strong>SERANJIVI K</strong><span>Senior Low-Code &amp; AI Automation Developer</span></p>
+          <p className="hero-id"><strong>SERANJIVI K</strong><span>{site.title}</span><span className="hero-tag mono">{site.tagline}</span></p>
           <h1 id="hero-title" className="display hero-h1" ref={h1} aria-label="I build intelligent digital experiences.">
             {lines.map((line, li) => (
               <span className="mask" key={line} aria-hidden="true">

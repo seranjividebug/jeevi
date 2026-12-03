@@ -23,6 +23,8 @@ export type Project = {
   categories: CategoryId[];
   stack: string[];
   poc?: boolean;
+  /** Set when the product is shipped. Store links render as buttons only when a URL is provided. */
+  live?: { label: string; appStore?: string; googlePlay?: string };
   problem: string;
   solution: string;
   contribution: string[];

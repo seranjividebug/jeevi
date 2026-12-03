@@ -5,7 +5,12 @@ import { Glyph, TechIcon } from "./icons";
 import "./Journey.css";
 
 const roleIcons = [Rocket, Building2, Briefcase, GraduationCap];
-const certs = ["Power Platform Developer Associate", "Mendix Rapid Developer", "Zvolv Platform Developer", "Webflow 101"];
+const certs = [
+  "Microsoft Certified: Power Platform App Maker Associate (2023)",
+  "Mendix Rapid Developer (2023)",
+  "Webflow 101 (2024)",
+  "Claude Code in Action – Anthropic (2026)",
+];
 const now = new Date();
 const today = now.getFullYear() + now.getMonth() / 12;
 const START = 2021;
@@ -20,7 +25,7 @@ export default function Journey() {
         <h2 id="jr-h" className="display section-title">From XML data to AI-assisted workflows.</h2>
         <div className="about">
           <div className="about-text">
-            <p className="lede">I am a Senior Low-Code and AI Automation Developer in {site.location}, with {site.years} years of experience turning business processes into reliable, secure digital workflows.</p>
+            <p className="lede">I am a Senior Low-Code and Full-Stack Developer in {site.location}, with {site.years} years of experience turning business processes into reliable, secure digital workflows.</p>
             <p>I started in data conversion, moved into workflow automation and low-code, delivered five enterprise applications for Tata Electronics, and now work on government case management, mobile and CRM products. I like the part where a messy approval chain becomes a clear, auditable flow.</p>
             <p>Day to day I mix low-code platforms with React, Angular, Node.js and Flutter, connect them with REST APIs, and use AI-assisted development to move faster without cutting corners.</p>
           </div>
@@ -45,7 +50,7 @@ export default function Journey() {
               const [a, b] = r.span;
               const end = b ?? today;
               return (
-                <span key={r.company} className={`seg ${i === 0 ? "now" : ""}`} style={{ left: pct(a), width: `calc(${pct(end)} - ${pct(a)} - 3px)` }}>
+                <span key={r.company} className={`strip-seg ${i === 0 ? "now" : ""}`} style={{ left: pct(a), width: `calc(${pct(end)} - ${pct(a)} - 3px)` }}>
                   <span>{r.company}</span>
                 </span>
               );

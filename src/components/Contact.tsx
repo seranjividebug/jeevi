@@ -51,10 +51,11 @@ export default function Contact() {
             <ul className="ct-list">
               <li><span className="mono"><Glyph icon={Mail} size={16} />Email</span><a href={`mailto:${site.email}`} className="link">{site.email}</a></li>
               <li><span className="mono"><Glyph icon={Phone} size={16} />Phone</span><a href={`tel:${site.phoneHref}`} className="link">{site.phone}</a></li>
-              <li><span className="mono"><Glyph icon={Users} size={16} />LinkedIn</span><a href={site.linkedin} className="link" target="_blank" rel="noopener noreferrer">linkedin.com/in/siran-jeevi</a></li>
+              <li><span className="mono"><Glyph icon={Users} size={16} />LinkedIn</span><a href={site.linkedin} className="link" target="_blank" rel="noopener noreferrer">{site.linkedinLabel}</a></li>
               <li><span className="mono"><Glyph icon={FileDown} size={16} />Resume</span><a href={site.resume} download className="link">Download PDF</a></li>
             </ul>
             <div className="ct-card">
+              <p className="ct-name">{site.displayName}</p>
               <p className="ct-where"><Glyph icon={MapPin} size={18} />{site.location}</p>
               <p className="muted">Low-code, automation and enterprise integration work, built with:</p>
               <ul className="ct-logos" aria-label="Core technology">

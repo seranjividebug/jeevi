@@ -30,6 +30,17 @@ export default function ProjectPage() {
         <p className="mono muted eyebrow">Case study {String(i + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}{p.client ? ` · ${p.client}` : ""}</p>
         <h1 id="pp-h" className="display pp-title">{p.name}</h1>
         <p className="lede">{p.short}</p>
+        {p.live && (
+          <div className="live">
+            <span className="live-badge"><i aria-hidden="true" />{p.live.label}</span>
+            {(p.live.appStore || p.live.googlePlay) && (
+              <span className="stores">
+                {p.live.appStore && <a className="btn btn-ghost" href={p.live.appStore} target="_blank" rel="noopener noreferrer"><TechIcon name="app store" size={18} />App Store</a>}
+                {p.live.googlePlay && <a className="btn btn-ghost" href={p.live.googlePlay} target="_blank" rel="noopener noreferrer"><TechIcon name="google play" size={18} />Google Play</a>}
+              </span>
+            )}
+          </div>
+        )}
         {p.poc && <p className="callout"><strong>Proof of concept.</strong> This is a design and prototype exercise. It is not presented as a production deployment.</p>}
         <p className="cats">
           {p.categories.map((c) => <span key={c} className="tag tag-ic"><Glyph icon={categoryIcon[c]} size={15} />{categories.find((x) => x.id === c)?.label}</span>)}
