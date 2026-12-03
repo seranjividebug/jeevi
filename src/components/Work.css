@@ -23,13 +23,13 @@
 @media (min-width: 40rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 72rem) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .cards > li { display: flex; }
-.card { display: flex; flex-direction: column; width: 100%; text-decoration: none; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--paper); overflow: hidden; transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.2s; }
+.card { display: flex; flex-direction: column; width: 100%; text-decoration: none; border: 1px solid var(--rule-strong); border-radius: var(--radius); background: var(--surface); overflow: hidden; transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.2s; }
 .card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 28px -18px rgb(16 19 17 / 0.5); border-color: var(--ink); }
 .card-art { position: relative; display: block; background: var(--paper-2); border-bottom: 1px solid var(--rule-strong); padding: 0.9rem 1rem; aspect-ratio: 16 / 9; }
-.card-num { position: absolute; left: 0.8rem; top: 0.6rem; color: var(--signal); font-weight: 600; }
-.poc { position: absolute; right: 0.7rem; top: 0.6rem; font: 500 0.66rem var(--font-mono); font-style: normal; letter-spacing: 0.05em; border: 1px solid var(--signal); color: var(--signal); padding: 0.05rem 0.5rem; border-radius: 99px; text-transform: uppercase; background: var(--paper); }
+.card-num { position: absolute; left: 0.8rem; top: 0.6rem; color: var(--accent-text); font-weight: 600; }
+.poc { position: absolute; right: 0.7rem; top: 0.6rem; font: 500 0.66rem var(--font-mono); font-style: normal; letter-spacing: 0.05em; border: 1px solid var(--signal); color: var(--accent-text); padding: 0.05rem 0.5rem; border-radius: 99px; text-transform: uppercase; background: var(--paper); }
 .thumb { width: 100%; height: 100%; }
-.thumb .bx { fill: var(--paper); stroke: var(--ink); stroke-opacity: 0.55; stroke-width: 1; }
+.thumb .bx { fill: var(--surface); stroke: var(--ink); stroke-opacity: 0.55; stroke-width: 1; }
 .thumb .bx.on { fill: var(--ink); stroke: var(--ink); stroke-opacity: 1; }
 .thumb .ln { fill: none; stroke: var(--ink); stroke-opacity: 0.55; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .thumb .ln.dash { stroke-dasharray: 3 3; }
@@ -54,11 +54,11 @@
 .short { color: var(--ink-2); font-size: 0.92rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .card-foot { margin-top: auto; padding-top: 0.8rem; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; border-top: 1px solid var(--rule); }
 .logos { display: flex; align-items: center; }
-.logo { display: grid; place-items: center; width: 2rem; height: 2rem; margin-left: -0.35rem; border: 1px solid var(--rule-strong); border-radius: 50%; background: var(--paper); }
+.logo { display: grid; place-items: center; width: 2rem; height: 2rem; margin-left: -0.35rem; border: 1px solid var(--rule-strong); border-radius: 50%; background: var(--surface); }
 .logo:first-child { margin-left: 0; }
 .logo-more { margin-left: 0.5rem; color: var(--ink-3); }
 .open { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 600; font-size: 0.85rem; transition: color 0.2s, gap 0.3s var(--ease); }
-.card:hover .open { color: var(--signal); gap: 0.55rem; }
+.card:hover .open { color: var(--accent-text); gap: 0.55rem; }
 
 /* Avoid an orphan card on the last row: it widens to fill the grid and lays out horizontally */
 @media (min-width: 72rem) {

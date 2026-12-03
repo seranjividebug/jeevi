@@ -19,6 +19,6 @@
 .sys-layers li { display: flex; gap: 0.7rem; align-items: baseline; font-weight: 600; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); }
 .sys-layers .mono { color: var(--signal); }
 .sys-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.sys-tech li { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 99px; padding: 0.2rem 0.7rem 0.2rem 0.5rem; font-size: 0.8rem; font-weight: 600; }
+.sys-tech li { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 99px; padding: 0.2rem 0.7rem 0.2rem 0.5rem; font-size: 0.8rem; font-weight: 600; }
 .sys-info .link .gl { color: inherit; }
 @media (min-width: 72rem) { .sys-body { grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); gap: 2rem; } }

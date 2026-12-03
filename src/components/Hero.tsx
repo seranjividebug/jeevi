@@ -53,7 +53,7 @@ export default function Hero() {
   }, [reduced]);
 
   return (
-    <section className="hero" id="top" aria-labelledby="hero-title">
+    <section className="hero" id="top" aria-labelledby="hero-title" data-tone="dark">
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <p className="hero-id"><strong>SERANJIVI K</strong><span>{site.title}</span><span className="hero-tag mono">{site.tagline}</span></p>

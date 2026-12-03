@@ -41,7 +41,7 @@ export default function Contact() {
   }
 
   return (
-    <section className="section" id="contact" aria-labelledby="ct-h">
+    <section className="section" id="contact" aria-labelledby="ct-h" data-tone="dark">
       <div className="wrap">
         <p className="mono muted eyebrow">07 / Contact</p>
         <h2 id="ct-h" className="display section-title">Let us build something that runs itself.</h2>

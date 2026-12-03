@@ -2,6 +2,7 @@ import { Award, Briefcase, Building2, CalendarClock, Crosshair, GraduationCap, M
 import { timeline } from "../data/timeline";
 import { site } from "../data/site";
 import { Glyph, TechIcon } from "./icons";
+import portrait from "../assets/profile.jpg";
 import "./Journey.css";
 
 const roleIcons = [Rocket, Building2, Briefcase, GraduationCap];
@@ -26,8 +27,16 @@ export default function Journey() {
         <div className="about">
           <div className="about-text">
             <p className="lede">I am a Senior Low-Code and Full-Stack Developer in {site.location}, with {site.years} years of experience turning business processes into reliable, secure digital workflows.</p>
-            <p>I started in data conversion, moved into workflow automation and low-code, delivered five enterprise applications for Tata Electronics, and now work on government case management, mobile and CRM products. I like the part where a messy approval chain becomes a clear, auditable flow.</p>
-            <p>Day to day I mix low-code platforms with React, Angular, Node.js and Flutter, connect them with REST APIs, and use AI-assisted development to move faster without cutting corners.</p>
+            <div className="about-row">
+              <div className="about-copy">
+              <p>I started in data conversion, moved into workflow automation and low-code, delivered five enterprise applications for Tata Electronics, and now work on government case management, mobile and CRM products. I like the part where a messy approval chain becomes a clear, auditable flow.</p>
+              <p>Day to day I mix low-code platforms with React, Angular, Node.js and Flutter, connect them with REST APIs, and use AI-assisted development to move faster without cutting corners.</p>
+              </div>
+            <figure className="portrait">
+              <img src={portrait} width={1199} height={1312} alt="Portrait of Seranjivi K (Siran Jeevi) in a dark suit" loading="lazy" decoding="async" />
+              <figcaption className="mono">{site.displayName}</figcaption>
+            </figure>
+            </div>
           </div>
           <div className="about-side">
             <dl className="facts">

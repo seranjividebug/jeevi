@@ -1,17 +1,30 @@
-/* Design tokens. Direction: "Ledger" — an engineering drawing sheet: bone paper, ink,
-   one signal colour (vermilion), hairline rules, condensed display type. No violet, no gradients. */
+/* Design tokens. Palette: Ice Blue (page), Midnight Navy (ink and dark sections), Tangerine (the one accent).
+   Rules: text on Tangerine is Navy, never white. Tangerine is not used for small text on light backgrounds
+   (use --accent-text, which is Navy on light and Tangerine on dark). Dark sections opt in with data-tone="dark".
+   Derived values are written out as literals: a var() inside another custom property would not re-resolve
+   inside a dark section. */
 :root {
-  --paper: #eae6dc;
-  --paper-2: #e0dbcf;
-  --ink: #101311;
-  --ink-2: #3b413d;
-  --ink-3: #5f655f;
-  --rule: rgb(16 19 17 / 0.22);
-  --rule-strong: rgb(16 19 17 / 0.85);
-  --signal: #d93a16;
-  --signal-ink: #ffffff;
+  --bg: #e9f0f5;
+  --ink: #172c45;
+  --accent: #ff693d;
+
+  --paper: #e9f0f5;
+  --paper-2: #dce5ec;
+  --surface: #ffffff;
+  --ink-2: rgb(23 44 69 / 0.72);
+  --ink-3: rgb(23 44 69 / 0.68);
+  --line: rgb(23 44 69 / 0.12);
+  --rule: rgb(23 44 69 / 0.12);
+  --rule-strong: rgb(23 44 69 / 0.85);
+  --accent-soft: rgb(255 105 61 / 0.12);
+  --dark: #172c45;
+  --on-dark: #e9f0f5;
+
+  --signal: #ff693d;
+  --signal-ink: #172c45;
+  --accent-text: #172c45;
   --pine: #1c4b3c;
-  --sel: #f3b9a8;
+  --sel: rgb(255 105 61 / 0.3);
 
   --font-display: "Big Shoulders Display Variable", "Arial Narrow", Impact, sans-serif;
   --font-body: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -30,19 +43,42 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --radius: 3px;
 }
+
+/* Whole-site dark theme (the theme toggle): a deeper navy than the dark sections, so bands still read. */
 [data-theme="dark"] {
-  --paper: #0e100f;
-  --paper-2: #161917;
-  --ink: #eae6dc;
-  --ink-2: #c4c0b5;
-  --ink-3: #9a9a91;
-  --rule: rgb(234 230 220 / 0.2);
-  --rule-strong: rgb(234 230 220 / 0.85);
-  --signal: #ff5a33;
-  --signal-ink: #0e100f;
+  --bg: #0e1b2c;
+  --paper: #0e1b2c;
+  --paper-2: #1b2a3d;
+  --surface: #172c45;
+  --ink: #e9f0f5;
+  --ink-2: rgb(233 240 245 / 0.78);
+  --ink-3: rgb(233 240 245 / 0.64);
+  --line: rgb(233 240 245 / 0.16);
+  --rule: rgb(233 240 245 / 0.16);
+  --rule-strong: rgb(233 240 245 / 0.85);
+  --accent-text: #ff693d;
   --pine: #5fb08d;
-  --sel: #5a2a1e;
+  --sel: rgb(255 105 61 / 0.35);
 }
+
+/* A Midnight Navy section inside either theme. */
+[data-tone="dark"] {
+  --paper: #172c45;
+  --paper-2: #283c53;
+  --surface: #20385a;
+  --ink: #e9f0f5;
+  --ink-2: rgb(233 240 245 / 0.78);
+  --ink-3: rgb(233 240 245 / 0.64);
+  --line: rgb(233 240 245 / 0.16);
+  --rule: rgb(233 240 245 / 0.16);
+  --rule-strong: rgb(233 240 245 / 0.85);
+  --accent-text: #ff693d;
+  --pine: #5fb08d;
+  --sel: rgb(255 105 61 / 0.35);
+  background: var(--paper);
+  color: var(--ink);
+}
+
 @media (min-width: 64rem) {
   :root { --rail: 5.5rem; }
 }

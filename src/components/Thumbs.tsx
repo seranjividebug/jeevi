@@ -162,7 +162,7 @@ function Index() {
   );
 }
 
-const map: Record<MockKind, () => JSX.Element> = {
+const map: Record<MockKind, () => React.JSX.Element> = {
   apps: Apps, form: Form, stats: Stats, crm: Crm, chat: Chat, pipeline: Pipeline, decision: Decision, analytics: Analytics, index: Index,
 };
 

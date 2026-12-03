@@ -1,6 +1,7 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useReducedMotion } from "../hooks/hooks";
 import { TechIcon } from "./icons";
+import OrbLayer from "./OrbLayer";
 
 const hub = { x: 250, y: 230 };
 
@@ -70,6 +71,8 @@ export default function SystemGraph() {
 
   return (
     <div className={`graph ${active ? "has-active" : ""}`} ref={box} onPointerMove={onMove} onPointerLeave={onLeave}>
+      <div className="graph-stage">
+      <OrbLayer />
       <svg viewBox="0 0 500 450" role="group" aria-label="Diagram of connected applications, APIs, data, AI and automation" onClick={() => setPinned(null)}>
         <g className="g-all">
           <g className="g-edges">
@@ -136,6 +139,7 @@ export default function SystemGraph() {
           })}
         </g>
       </svg>
+      </div>
 
       <div className="graph-info" aria-live="polite">
         {node ? (

@@ -27,7 +27,7 @@
 .tl { border-top: 1px solid var(--rule-strong); position: relative; }
 .tl-item { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.4rem 1rem; padding: 1.6rem 0; border-bottom: 1px solid var(--rule); position: relative; }
 .tl-when { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; }
-.tl-mark { grid-column: 1; grid-row: 2; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid var(--rule-strong); border-radius: 50%; background: var(--paper); z-index: 1; }
+.tl-mark { grid-column: 1; grid-row: 2; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid var(--rule-strong); border-radius: 50%; background: var(--surface); z-index: 1; }
 .tl-mark .gl { color: var(--signal); }
 .tl-what { grid-column: 2; grid-row: 2; min-width: 0; }
 @media (min-width: 48rem) {
@@ -44,3 +44,11 @@
 .tl-points li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 0.7rem; height: 1px; background: var(--ink); }
 .tl-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
 .tl-tech .tag { display: inline-flex; align-items: center; gap: 0.4rem; border-color: var(--rule); font-size: 0.78rem; padding: 0.15rem 0.6rem 0.15rem 0.45rem; }
+
+.portrait figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem 1rem 0.7rem; color: #e9f0f5; background: linear-gradient(0deg, rgb(23 44 69 / 0.92), rgb(23 44 69 / 0)); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.74rem; }
+.about-row { display: grid; gap: 1.2rem; align-items: start; }
+.about-copy { display: grid; gap: 1rem; }
+.about-copy p { max-width: 38rem; color: var(--ink-2); }
+.portrait { position: relative; margin: 0; border: 1px solid var(--rule-strong); border-radius: var(--radius); overflow: hidden; background: var(--dark); width: min(100%, 13rem); }
+.portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; }
+@media (min-width: 40rem) { .about-row { grid-template-columns: minmax(0, 1fr) 13rem; gap: 1.6rem; } }

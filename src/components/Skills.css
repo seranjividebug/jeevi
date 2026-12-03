@@ -36,6 +36,6 @@
 .map thead th a { display: grid; place-items: center; height: 2.75rem; text-decoration: none; }
 .map th[scope="row"] { text-align: left; padding: 0 0.8rem; min-width: 9rem; font-weight: 600; position: sticky; left: 0; background: var(--paper); z-index: 1; }
 .map .hot { background: var(--paper-2); }
-.map thead th.hot a { color: var(--signal); font-weight: 700; }
+.map thead th.hot a { color: var(--accent-text); font-weight: 700; }
 .dot { display: inline-block; width: 0.7rem; height: 0.7rem; background: var(--signal); border-radius: 50%; }
 .map-key { display: grid; gap: 0.2rem 1.5rem; margin-top: 1rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); font-size: 0.72rem; }

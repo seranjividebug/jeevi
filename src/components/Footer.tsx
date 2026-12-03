@@ -3,7 +3,7 @@ import "./Footer.css";
 
 export default function Footer() {
   return (
-    <footer className="foot">
+    <footer className="foot" data-tone="dark">
       <div className="wrap foot-in">
         <p className="display foot-big">Seranjivi K</p>
         <ul className="foot-links">

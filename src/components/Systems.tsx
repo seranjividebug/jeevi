@@ -10,7 +10,7 @@ export default function Systems() {
   const [i, setI] = useState(0);
   const p = projects[i];
   return (
-    <section className="section" id="systems" aria-labelledby="sys-h">
+    <section className="section" id="systems" aria-labelledby="sys-h" data-tone="dark">
       <div className="wrap">
         <p className="mono muted eyebrow">02 / Architecture showcase</p>
         <h2 id="sys-h" className="display section-title">How the systems fit together.</h2>
