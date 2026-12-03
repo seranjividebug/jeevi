@@ -58,7 +58,7 @@ function Layout() {
 function Home() {
   useDocumentMeta(
     "Seranjivi K (Siran Jeevi) · Senior Low-Code & Full-Stack Developer",
-    "Portfolio of Seranjivi K (Siran Jeevi), a Senior Low-Code and Full-Stack Developer in Chennai with 5 years building enterprise applications, workflow automation, mobile apps and integrations.",
+    "Portfolio of Seranjivi K (Siran Jeevi), a Senior Low-Code and Full-Stack Developer in Chennai with 5+ years building enterprise applications, workflow automation, mobile apps and integrations.",
   );
   return (
     <>

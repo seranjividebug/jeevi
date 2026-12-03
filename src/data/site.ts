@@ -4,7 +4,7 @@ export const site = {
   displayName: "Seranjivi K (Siran Jeevi)",
   title: "Senior Low-Code & Full-Stack Developer",
   tagline: "Power Platform · Mendix · Zvolv · Flutter iOS/Android apps · Claude AI agents",
-  years: "5",
+  years: "5+",
   location: "Chennai, India",
   email: "seranjivivel@gmail.com",
   phone: "+91 93612 64570",
@@ -15,7 +15,7 @@ export const site = {
 };
 
 export const heroFacts = [
-  "5 years of experience",
+  "5+ years of experience",
   "Enterprise application development",
   "AI & workflow automation",
   "Full-stack integrations",

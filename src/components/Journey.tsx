@@ -8,9 +8,10 @@ import "./Journey.css";
 
 const roleIcons = [Rocket, Building2, Briefcase, GraduationCap];
 const certs = [
-  "Microsoft Certified: Power Platform App Maker Associate (2023)",
+  "Microsoft Certified: Power Platform Developer Associate (2023)",
   "Mendix Rapid Developer (2023)",
-  "Webflow 101 (2024)",
+  "Zvolv Platform Developer (2023)",
+  "Webflow 101 – Webflow University (2024)",
   "Claude Code in Action – Anthropic (2026)",
 ];
 const now = new Date();
@@ -43,6 +44,7 @@ export default function Journey() {
               <div><Glyph icon={MapPin} size={18} className="f-ic" /><dt className="mono">Based in</dt><dd>{site.location}</dd></div>
               <div><Glyph icon={CalendarClock} size={18} className="f-ic" /><dt className="mono">Experience</dt><dd>{site.years} years</dd></div>
               <div><Glyph icon={Crosshair} size={18} className="f-ic" /><dt className="mono">Focus</dt><dd>Enterprise apps, automation, integrations</dd></div>
+              <div><Glyph icon={GraduationCap} size={18} className="f-ic" /><dt className="mono">Education</dt><dd>B.Tech Information Technology, Manakula Vinayagar Institute of Technology, Puducherry (2016 – 2020)</dd></div>
             </dl>
             <div className="certs">
               <p className="mono muted">Certifications</p>

@@ -6,7 +6,7 @@ export const skillGroups: SkillGroup[] = [
   { id: "lowcode", label: "Low-Code Development", blurb: "Platforms I use to turn business processes into working applications.", items: ["Power Apps", "Power Automate", "Zvolv", "Form.io", "Mendix", "AppSheet", "FlutterFlow"] },
   { id: "frontend", label: "Frontend", blurb: "Interfaces for enterprise tools and public-facing sites.", items: ["React.js", "Angular", "JavaScript", "TypeScript", "HTML", "CSS"] },
   { id: "backend", label: "Backend", blurb: "Services and integrations behind the interface.", items: ["Node.js", "Python", "REST APIs"] },
-  { id: "database", label: "Database", blurb: "Relational data for applications and reporting.", items: ["PostgreSQL", "MySQL", "SQL"] },
+  { id: "database", label: "Database", blurb: "Relational data for applications and reporting.", items: ["PostgreSQL", "MySQL", "SQL", "Azure SQL"] },
   { id: "ai", label: "AI & Automation", blurb: "Workflow automation and AI used where it helps a decision or a task.", items: ["AI Chatbots", "LLM Integrations", "n8n", "Intelligent Approvals", "Claude AI", "AI Agents (Claude API)", "Claude Code", "Generative AI", "Prompt Engineering", "Vibe Coding"] },
   { id: "mobile", label: "Mobile", blurb: "Cross-platform mobile applications.", items: ["Flutter", "iOS", "Android", "App Store / Play Store deployment", "Mobile Application Development"] },
   { id: "cloud", label: "Cloud & DevOps", blurb: "Hosting, source control and delivery pipelines.", items: ["Azure", "Azure DevOps", "Git"] },

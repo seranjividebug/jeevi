@@ -3,7 +3,7 @@
 Everything on the site comes from your own description of your work. Nothing is invented, but these points were
 assumed or generalised, so please check each one.
 
-1. **"5 years"** – counted from February 2021 (TNQ). Change in `src/data/site.ts` if you count only development roles.
+1. **"5+ years"** – counted from February 2021 (TNQ). Change in `src/data/site.ts` if you count only development roles.
 2. **Kerry Indev Logistics** – employer, your role and the "CHA" (customs house agent) wording.
 3. **AI leave chatbot** – shown as delivered at ZestI. Confirm it was production, not a proof of concept.
 4. **AI approval and rejection engine (project 07)** – labelled *Proof of concept* everywhere. Keep or change the label in `src/data/projects.ts` (`poc: true`).

@@ -83,8 +83,8 @@ export const projects: Project[] = [
   },
   {
     slug: "fcsc-uae-statistics",
-    name: "FCSC UAE Statistics",
-    client: "Mobile analytics application",
+    name: "UAE Stats",
+    client: "Official FCSC mobile app",
     short: "A Flutter app, live on the App Store and Google Play, that brings UAE government statistics to the phone in English and Arabic with RTL support.",
     categories: ["mobile", "analytics", "integrations"],
     stack: ["Flutter", "iOS", "Android", "Node.js", "REST APIs", "Data Visualisation"],

@@ -17,7 +17,7 @@ const lines = ["I build", "intelligent", "digital", "experiences."];
 // Every figure comes from the site's own data or from the owner's description of the work.
 const toolCount = skillGroups.reduce((n, g) => n + g.items.length, 0);
 const stats = [
-  { icon: CalendarClock, to: parseInt(site.years, 10), suffix: "", label: "Years building" },
+  { icon: CalendarClock, to: parseInt(site.years, 10), suffix: site.years.includes("+") ? "+" : "", label: "Years building" },
   { icon: FolderKanban, to: projects.length, suffix: "", label: "Case studies" },
   { icon: Briefcase, to: 5, suffix: "+", label: "Apps for Tata Electronics" },
   { icon: Layers, to: toolCount, suffix: "", label: "Tools and skills" },
